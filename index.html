@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<title>Janaína · Painel</title>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#07172e">
+<title>E-bank Enterprise · Painel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -222,7 +223,7 @@
   .orb.on .water{top:28%;animation:wave 6s linear infinite}
   @keyframes wave{to{transform:rotate(360deg)}}
   .orb-label{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:1;color:var(--ink-3)}
-  #orb-main{font-weight:750;font-size:21px}
+  #orb-main,#mg-orb-main{font-weight:750;font-size:21px}
   .orb-sub{font-size:13px;font-weight:650;margin-top:3px}
   .orb.on .orb-label{color:#fff;text-shadow:0 1px 8px rgba(0,60,90,.35)}
   .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px}
@@ -312,18 +313,166 @@
   .toast{background:#0b1b2b;color:#fff;padding:14px 17px;border-radius:var(--r);font-size:14px;font-weight:500;box-shadow:var(--sh-3)}
   .toast.success{background:linear-gradient(135deg,#00784b,#00a862)}
   .toast.error{background:linear-gradient(135deg,#b91c1c,#ef4444)}
+
+  /* ==========================================================
+     E-BANK ENTERPRISE — camada visual premium sobre o dashboard
+     Mantém os IDs, eventos, módulos e integrações originais.
+     ========================================================== */
+  :root{
+    color-scheme:light;
+    --brand:#2678ff; --brand-50:#eaf2ff; --brand-700:#1558c0;
+    --grad-brand:linear-gradient(120deg,#07172e 0%,#103c70 55%,#2678ff 100%);
+    --bg:#f3f6fb; --surface:#ffffff; --surface-2:#f5f8fc; --surface-3:#e8eef7;
+    --ink:#0b1b32; --ink-2:#52657d; --ink-3:#8797aa; --line:#e5ebf3;
+    --side-bg:#07172e; --side-ink:#aebfd4;
+    --sh-1:0 2px 8px rgba(7,23,46,.035);
+    --sh-2:0 8px 24px rgba(7,23,46,.055);
+    --sh-3:0 18px 50px rgba(7,23,46,.16);
+    --sh-brand:0 12px 28px rgba(38,120,255,.18);
+    --r-sm:12px; --r:16px; --r-lg:20px; --r-xl:26px;
+  }
+  body{background:var(--bg);color:var(--ink);letter-spacing:-.008em}
+  .boot{background:radial-gradient(ellipse at 50% 42%,rgba(38,120,255,.16),transparent 48%),linear-gradient(145deg,#050f20,#07172e 60%,#0b2850);transition:opacity .48s ease,visibility .48s ease}
+  .boot.boot-out{opacity:0;visibility:hidden;pointer-events:none}
+  .boot-brand{width:min(88vw,650px);display:grid;justify-items:center;gap:18px}
+  .boot-logo{width:100%;height:auto;overflow:visible}
+  .boot-orbit{fill:none;stroke-dasharray:520;stroke-dashoffset:520;animation:ebankDraw 1.1s cubic-bezier(.22,.75,.2,1) .08s forwards}
+  .boot-cyan{stroke:#19c4df}.boot-blue{stroke:#2678ff;animation-delay:.28s}
+  .boot-bar{opacity:0;transform-box:fill-box;transform-origin:left center;animation:ebankBar .55s cubic-bezier(.2,.8,.2,1) forwards}
+  .boot-bar.b1{animation-delay:.72s}.boot-bar.b2{animation-delay:.88s}.boot-bar.b3{animation-delay:1.04s}
+  .boot-word{opacity:0;animation:ebankWord .75s ease 1.18s forwards}
+  .boot-enterprise{opacity:0;animation:ebankSub .7s ease 1.52s forwards}
+  .boot-caption{font-size:10px;letter-spacing:.24em;color:#829bb9;font-weight:700;opacity:0;animation:ebankSub .6s ease 1.8s forwards}
+  .boot-progress{width:130px;height:2px;background:rgba(255,255,255,.12);overflow:hidden;border-radius:99px}
+  .boot-progress i{display:block;width:40%;height:100%;background:linear-gradient(90deg,#2678ff,#19c4df);animation:bootProgress 2.2s ease-in-out forwards}
+  @keyframes ebankDraw{8%{opacity:1}100%{opacity:1;stroke-dashoffset:0}}
+  @keyframes ebankBar{to{opacity:1;transform:translateX(0) scaleX(1)}from{transform:translateX(-16px) scaleX(.84)}}
+  @keyframes ebankWord{from{opacity:0;transform:translateX(18px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+  @keyframes ebankSub{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  @keyframes bootProgress{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+  .login{background:radial-gradient(ellipse at 50% 0%,rgba(38,120,255,.13),transparent 42%),var(--bg)}
+  .login-card{max-width:430px;padding:34px 30px 30px;border:1px solid rgba(218,228,241,.9);box-shadow:0 24px 70px rgba(7,23,46,.10);border-radius:28px}
+  .login-brand{width:100%;max-width:330px;margin:0 auto 18px}
+  .ebank-logo-svg{display:block;width:100%;height:auto}
+  .login-title{font-size:25px;letter-spacing:-.04em;margin:18px 0 5px}
+  .login-card>.hint{font-size:14px}
+  .field label{color:#52657d}
+  .input{border-radius:14px;border-color:#dce5f0;background:#fbfdff}
+  .input:focus{border-color:#2678ff;box-shadow:0 0 0 4px rgba(38,120,255,.12)}
+  .btn{border-radius:14px;min-height:49px}
+  .btn-primary{background:linear-gradient(115deg,#1262dc,#2678ff 58%,#169bd7);box-shadow:0 9px 22px rgba(38,120,255,.2)}
+  .sidebar{background:linear-gradient(180deg,#07172e 0%,#091d39 100%);box-shadow:8px 0 35px rgba(7,23,46,.08)}
+  .side-head{height:92px;padding:0 22px;border-bottom:1px solid rgba(255,255,255,.075)}
+  .sidebar-brand{width:190px;filter:brightness(0) invert(1)}
+  .sidebar-brand .ebank-logo-svg text:last-child{fill:#b9d7ff}
+  .nav{padding:18px 13px;gap:5px}
+  .nav-item{padding:12px 14px;border-radius:13px;color:#aebfd4;font-weight:550;transition:background .18s,color .18s,transform .18s}
+  .nav-item:hover{background:rgba(255,255,255,.065);transform:translateX(2px)}
+  .nav-item.active{background:linear-gradient(100deg,rgba(38,120,255,.25),rgba(25,196,223,.08));box-shadow:inset 3px 0 #3b91ff;color:#fff}
+  .ni{font-size:17px}
+  .side-foot{border-top:1px solid rgba(255,255,255,.08)}
+  .main{background:var(--bg)}
+  .topbar{height:74px;padding:0 28px;background:rgba(255,255,255,.88);border-bottom:1px solid #e7edf5;box-shadow:0 3px 16px rgba(7,23,46,.025)}
+  .topbar h1{font-size:19px;font-weight:750;letter-spacing:-.035em;color:#0b1b32}
+  .topbar .pill{font-size:11.5px;border:1px solid #e4ebf4;background:#f7faff}
+  .content{max-width:1440px;padding:28px 32px 54px}
+  .page{animation:pagina .3s cubic-bezier(.2,.8,.2,1) both}
+  .card{border:1px solid #e7edf5;border-radius:20px;box-shadow:0 3px 14px rgba(7,23,46,.035);padding:21px}
+  .card h2{font-size:15.5px;letter-spacing:-.025em;color:#132640}
+  .hint{color:#8191a5}
+  .cash{background:radial-gradient(circle at 88% 8%,rgba(25,196,223,.25),transparent 32%),linear-gradient(115deg,#07172e 0%,#0b2c55 58%,#1254a1 100%);border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 40px rgba(7,23,46,.16);padding:26px 28px}
+  .cash::after{right:-65px;top:-110px;width:300px;height:300px;background:radial-gradient(circle,rgba(38,120,255,.28),transparent 68%)}
+  .cash-head h2{color:#eaf3ff;font-size:14px;letter-spacing:.01em}
+  .eye{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+  .cash-grid{gap:20px 24px;margin-top:23px}
+  .cash-l{color:#a9bfd9;letter-spacing:.09em;font-size:10.5px}
+  .cash-v{font-size:25px;letter-spacing:-.035em}
+  .cash-hoje .cash-v{font-size:clamp(32px,4vw,43px)}
+  .cash-foot{border-color:rgba(255,255,255,.15);color:#d4e2f4}
+  .kpis{gap:14px}
+  .kpi{padding:18px 19px;transition:transform .18s,box-shadow .18s}
+  .kpi:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(7,23,46,.07)}
+  .kpi-label{font-size:11.5px;text-transform:uppercase;letter-spacing:.055em}
+  .kpi-value{font-size:23px;letter-spacing:-.035em}
+  .two{gap:18px}
+  .row{border-color:#edf1f6}
+  .ic-circle,.ev-ic{border-radius:13px}
+  .chip{border-color:#e3eaf3;background:#fff}
+  .chip.active{background:#2678ff;border-color:#2678ff;box-shadow:0 5px 13px rgba(38,120,255,.15)}
+  .tabbar{background:rgba(255,255,255,.94);border-top:1px solid #e7edf5;box-shadow:0 -8px 28px rgba(7,23,46,.055)}
+  .tab{color:#8a9aaf}
+  .tab.active{color:#2678ff}
+  .tab.active::before{background:linear-gradient(90deg,#2678ff,#19c4df);width:34px}
+  .icon-btn:hover{background:#eef4fc}
+  .overlay,.sheet-bg{background:rgba(4,15,31,.62);backdrop-filter:blur(3px)}
+  .sheet-card{border:1px solid #e7edf5;box-shadow:0 -15px 45px rgba(7,23,46,.12)}
+  .toast{background:#07172e;border:1px solid rgba(255,255,255,.08)}
+  @media(min-width:1024px){
+    .sidebar{width:258px}
+    .main{margin-left:258px}
+    .content{padding:30px 36px 60px}
+  }
+  @media(max-width:767px){
+    .topbar{height:64px;padding:0 12px}
+    .topbar h1{font-size:17px}
+    .content{padding:16px 14px calc(var(--tabbar) + 25px + env(safe-area-inset-bottom))}
+    .cash{padding:21px 19px}
+    .cash-grid{gap:17px 12px}
+    .card{padding:17px;border-radius:18px}
+    .login-card{padding:29px 22px 25px}
+    .boot-brand{width:min(94vw,520px)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .boot-orbit,.boot-bar,.boot-word,.boot-enterprise,.boot-caption,.boot-progress i{animation-duration:.01ms!important;animation-delay:0ms!important}
+    .boot-orbit{stroke-dashoffset:0}
+    .boot-bar,.boot-word,.boot-enterprise,.boot-caption{opacity:1}
+  }
+
 </style>
 </head>
 <body>
 
-<div id="boot" class="boot"><div class="spinner" aria-label="Carregando"></div></div>
+<div id="boot" class="boot" aria-label="E-bank Enterprise carregando">
+  <div class="boot-brand">
+    <svg class="boot-logo" viewBox="0 0 1000 320" role="img" aria-label="E-bank Enterprise" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(18 44)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="boot-orbit boot-cyan" d="M91 75 C150 35 232 28 267 57 C301 86 270 143 211 190" stroke="#19c4df" stroke-width="13"/>
+        <path class="boot-orbit boot-blue" d="M83 83 C28 124 14 191 47 230 C82 271 165 267 231 237" stroke="#2678ff" stroke-width="12"/>
+        <g class="boot-bars" fill="#f7fbff" stroke="none">
+          <path class="boot-bar b1" d="M91 112 L130 78 L251 78 L225 109 Q221 113 211 113 Z"/>
+          <path class="boot-bar b2" d="M84 158 L121 124 L228 124 L194 156 Q190 160 180 160 Z"/>
+          <path class="boot-bar b3" d="M80 205 L116 171 L258 171 L225 201 Q221 205 210 205 Z"/>
+        </g>
+      </g>
+      <g class="boot-word">
+        <text x="330" y="169" fill="#f7fbff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="126" font-weight="800" letter-spacing="-6">E</text>
+        <rect x="416" y="126" width="38" height="15" rx="1.5" fill="#2678ff"/>
+        <text x="460" y="169" fill="#f7fbff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="126" font-weight="800" letter-spacing="-6">bank</text>
+      </g>
+      <text class="boot-enterprise" x="336" y="220" fill="#9fc4f4" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="15">ENTERPRISE</text>
+    </svg>
+    <span class="boot-caption">TECNOLOGIA FINANCEIRA · ENTERPRISE</span>
+    <span class="boot-progress"><i></i></span>
+  </div>
+</div>
 
 <section id="login" class="login" hidden>
   <form id="login-form" class="login-card" novalidate>
-    <div class="brand">
-      <span class="brand-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M12 2.7c-.3 0-.6.2-.8.4C9.6 5.3 5 11.4 5 15a7 7 0 0 0 14 0c0-3.6-4.6-9.7-6.2-11.9-.2-.2-.5-.4-.8-.4z"/></svg></span>
-      <span>Janaína</span>
-    </div>
+    <div class="login-brand"><svg class="ebank-logo-svg" viewBox="0 0 1000 320" role="img" aria-label="E-bank Enterprise" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(18 44)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M91 75 C150 35 232 28 267 57 C301 86 270 143 211 190" stroke="#19c4df" stroke-width="13"/>
+    <path d="M83 83 C28 124 14 191 47 230 C82 271 165 267 231 237" stroke="#2678ff" stroke-width="12"/>
+    <g fill="#07172e" stroke="none">
+      <path d="M91 112 L130 78 L251 78 L225 109 Q221 113 211 113 Z"/>
+      <path d="M84 158 L121 124 L228 124 L194 156 Q190 160 180 160 Z"/>
+      <path d="M80 205 L116 171 L258 171 L225 201 Q221 205 210 205 Z"/>
+    </g>
+  </g>
+  <text x="330" y="169" fill="#07172e" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="126" font-weight="800" letter-spacing="-6">E</text>
+  <rect x="416" y="126" width="38" height="15" rx="1.5" fill="#2678ff"/>
+  <text x="460" y="169" fill="#07172e" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="126" font-weight="800" letter-spacing="-6">bank</text>
+  <text x="336" y="220" fill="#2678ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="15">ENTERPRISE</text>
+</svg></div>
     <h1 class="login-title">Entrar no painel</h1>
     <p class="hint">Acesso restrito à administração.</p>
     <div class="field">
@@ -346,15 +495,27 @@
 <div id="app" hidden>
   <aside id="sidebar" class="sidebar" aria-label="Menu principal">
     <div class="side-head">
-      <div class="brand light">
-        <span class="brand-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M12 2.7c-.3 0-.6.2-.8.4C9.6 5.3 5 11.4 5 15a7 7 0 0 0 14 0c0-3.6-4.6-9.7-6.2-11.9-.2-.2-.5-.4-.8-.4z"/></svg></span>
-        <span>Janaína</span>
-      </div>
+      <div class="sidebar-brand"><svg class="ebank-logo-svg" viewBox="0 0 1000 320" role="img" aria-label="E-bank Enterprise" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(18 44)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M91 75 C150 35 232 28 267 57 C301 86 270 143 211 190" stroke="#19c4df" stroke-width="13"/>
+    <path d="M83 83 C28 124 14 191 47 230 C82 271 165 267 231 237" stroke="#2678ff" stroke-width="12"/>
+    <g fill="#07172e" stroke="none">
+      <path d="M91 112 L130 78 L251 78 L225 109 Q221 113 211 113 Z"/>
+      <path d="M84 158 L121 124 L228 124 L194 156 Q190 160 180 160 Z"/>
+      <path d="M80 205 L116 171 L258 171 L225 201 Q221 205 210 205 Z"/>
+    </g>
+  </g>
+  <text x="330" y="169" fill="#07172e" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="126" font-weight="800" letter-spacing="-6">E</text>
+  <rect x="416" y="126" width="38" height="15" rx="1.5" fill="#2678ff"/>
+  <text x="460" y="169" fill="#07172e" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="126" font-weight="800" letter-spacing="-6">bank</text>
+  <text x="336" y="220" fill="#2678ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="15">ENTERPRISE</text>
+</svg></div>
       <button class="icon-btn close-btn" id="close-btn" aria-label="Fechar menu">✕</button>
     </div>
     <nav class="nav">
       <button class="nav-item" data-page="geral"><span class="ni">🏠</span>Visão Geral</button>
       <button class="nav-item" data-page="bomba"><span class="ni">💧</span>Controle da Bomba</button>
+      <button class="nav-item" data-page="multigarrafao"><span class="ni">🧴</span>Multi-garrafão</button>
       <button class="nav-item" data-page="transacoes"><span class="ni">💰</span>Transações</button>
       <button class="nav-item" data-page="estornos"><span class="ni">↩️</span>Estornos<span class="nav-badge" id="nb-estornos" hidden>0</span></button>
       <button class="nav-item" data-page="relatorios"><span class="ni">📊</span>Relatórios</button>
@@ -401,9 +562,11 @@
             <button class="eye" id="btn-olho" aria-pressed="false"><span id="olho-ic">👁️</span><span id="olho-txt">Ocultar</span></button>
           </div>
           <div class="cash-grid">
-            <div class="cash-hoje"><span class="cash-l">Hoje</span><span class="cash-v" id="cash-hoje">—</span><span class="cash-s" id="cash-hoje-s">—</span></div>
-            <div><span class="cash-l">Este mês</span><span class="cash-v" id="cash-mes">—</span><span class="cash-s" id="cash-mes-s">—</span></div>
-            <div><span class="cash-l">Este ano</span><span class="cash-v" id="cash-ano">—</span><span class="cash-s" id="cash-ano-s">—</span></div>
+            <div class="cash-hoje"><span class="cash-l">Total recebido hoje</span><span class="cash-v" id="cash-hoje">—</span><span class="cash-s" id="cash-hoje-s">Pix + liberações manuais</span></div>
+            <div><span class="cash-l">Valor no Pix hoje</span><span class="cash-v" id="cash-pix-hoje">—</span><span class="cash-s" id="cash-pix-hoje-s">—</span></div>
+            <div><span class="cash-l">Valor manual hoje</span><span class="cash-v" id="cash-manual-hoje">—</span><span class="cash-s" id="cash-manual-hoje-s">—</span></div>
+            <div><span class="cash-l">Total este mês</span><span class="cash-v" id="cash-mes">—</span><span class="cash-s" id="cash-mes-s">Pix + manual</span></div>
+            <div><span class="cash-l">Total este ano</span><span class="cash-v" id="cash-ano">—</span><span class="cash-s" id="cash-ano-s">Pix + manual</span></div>
           </div>
           <div class="cash-foot"><span id="cash-est">Estornado no mês: —</span><span id="cash-liq">Líquido do mês: —</span></div>
         </div>
@@ -470,6 +633,86 @@
               <button class="btn btn-ghost mt-s" id="cmd-cancel" hidden>Cancelar comando</button>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="page" id="p-multigarrafao" hidden>
+        <div id="mg-banner" class="banner attn" hidden>
+          <span>🧴</span><span id="mg-banner-txt"></span>
+        </div>
+
+        <div class="two">
+          <div class="card center">
+            <div class="card-head" style="justify-content:center">
+              <div><h2>Pedido em andamento</h2><p class="hint" id="mg-pedido-id">—</p></div>
+            </div>
+            <div class="orb" id="mg-orb">
+              <div class="water"></div>
+              <div class="orb-label">
+                <div>
+                  <div id="mg-orb-main">—</div>
+                  <div id="mg-orb-sub" class="orb-sub"></div>
+                </div>
+              </div>
+            </div>
+            <p class="hint" id="mg-proxima">—</p>
+            <div class="mini-grid mt" style="grid-template-columns:repeat(2,1fr)">
+              <div><span class="mini-l">Garrafões</span><span class="mini-v" id="mg-total">—</span></div>
+              <div><span class="mini-l">Completos</span><span class="mini-v" id="mg-completos">—</span></div>
+              <div><span class="mini-l">Faltam</span><span class="mini-v" id="mg-pendentes">—</span></div>
+              <div><span class="mini-l">Cronômetro</span><span class="mini-v" id="mg-cron">—</span></div>
+            </div>
+            <button class="btn btn-danger btn-block mt" id="mg-cancelar" hidden>
+              🛑 Cancelar pedido atual
+            </button>
+            <p class="note" id="mg-nota">Sem pedido em andamento no momento.</p>
+          </div>
+
+          <div class="card">
+            <h2>Configurações de multi-garrafão</h2>
+            <p class="hint">O firmware aplica em até 5 s após salvar.</p>
+
+            <div class="toggle-row" style="border-top:0;padding-top:8px">
+              <div>
+                <div style="font-weight:600">Ativar multi-garrafão</div>
+                <p class="hint">Se desligado, um PIX de R$ 25,00 com valor unitário R$ 2,50 será recusado.</p>
+              </div>
+              <label class="switch"><input type="checkbox" id="mg-ativo"><span class="track"></span></label>
+            </div>
+
+            <div class="mt">
+              <label class="mini-l" for="mg-max">Máximo de garrafões por PIX</label>
+              <div class="range-row mt-s">
+                <input type="range" id="mg-max-range" min="1" max="50" step="1">
+                <div class="num-wrap"><input id="mg-max" class="input num" type="number" min="1" max="50" step="1"><span>un</span></div>
+              </div>
+            </div>
+
+            <div class="mt">
+              <label class="mini-l" for="mg-intervalo">Intervalo entre garrafões (segundos)</label>
+              <div class="range-row mt-s">
+                <input type="range" id="mg-intervalo-range" min="5" max="300" step="5">
+                <div class="num-wrap"><input id="mg-intervalo" class="input num" type="number" min="5" max="300" step="5"><span>s</span></div>
+              </div>
+              <p class="hint">Tempo de pausa entre um garrafão e o próximo.</p>
+            </div>
+
+            <p class="fb" id="mg-fb"></p>
+            <button class="btn btn-primary btn-block mt" id="mg-salvar">💾 Salvar configurações</button>
+
+            <ul class="regras mt">
+              <li id="mg-r1">🧴 —</li>
+              <li id="mg-r2">—</li>
+              <li id="mg-r3">—</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card mt">
+          <div class="card-head">
+            <div><h2>Últimos pedidos multi-garrafão</h2><p class="hint">Extraído das transações com mais de 1 garrafão.</p></div>
+          </div>
+          <ul class="list" id="mg-historico"></ul>
         </div>
       </section>
 
@@ -649,7 +892,7 @@
               <button type="button" class="chip" data-v="recusado">Recusados</button>
             </div>
           </div>
-          <label class="check mt-s"><input type="checkbox" id="rel-manual"> Incluir liberações manuais</label>
+          <label class="check mt-s"><input type="checkbox" id="rel-manual" checked> Incluir liberações manuais</label>
           <p class="fb" id="fb-rel"></p>
           <button class="btn btn-primary btn-block" id="btn-gerar">📊 Gerar relatório</button>
         </div>
@@ -657,7 +900,7 @@
         <div class="card mt" id="rel-res" hidden>
           <div class="card-head"><div><h2>Resultado</h2><p class="hint" id="rel-periodo-txt"></p></div></div>
           <div class="sum-grid">
-            <div class="card sum"><span class="sum-l">PIX no período</span><span class="sum-v" id="r-qtd">0</span><span class="sum-s" id="r-bruto">—</span></div>
+            <div class="card sum"><span class="sum-l">Liberações no período</span><span class="sum-v" id="r-qtd">0</span><span class="sum-s" id="r-bruto">—</span></div>
             <div class="card sum s-warn"><span class="sum-l">Estornado</span><span class="sum-v" id="r-est">—</span><span class="sum-s" id="r-est-n">—</span></div>
             <div class="card sum s-ok"><span class="sum-l">Líquido</span><span class="sum-v" id="r-liq">—</span><span class="sum-s">bruto − estornos</span></div>
           </div>
@@ -800,6 +1043,7 @@
 
   <nav class="tabbar" id="tabbar" aria-label="Navegação">
     <button class="tab" data-page="geral"><span class="ti">🏠</span>Início</button>
+    <button class="tab" data-page="multigarrafao"><span class="ti">🧴</span>Multi</button>
     <button class="tab" data-page="transacoes"><span class="ti">💰</span>Transações</button>
     <button class="tab" data-page="estornos"><span class="ti">↩️</span>Estornos<span class="tab-badge" id="tb-estornos" hidden>0</span></button>
     <button class="tab" data-page="relatorios"><span class="ti">📊</span>Relatórios</button>
@@ -815,6 +1059,7 @@
         <div style="min-width:0"><div class="user-email" id="sheet-email"></div><div class="hint" style="margin:0">Administração</div></div>
       </div>
       <button class="sheet-item" data-page="bomba"><span class="si">💧</span>Controle da Bomba</button>
+      <button class="sheet-item" data-page="multigarrafao"><span class="si">🧴</span>Multi-garrafão</button>
       <button class="sheet-item" data-page="conexao"><span class="si">📡</span>Conexão</button>
       <button class="sheet-item" data-page="config"><span class="si">⚙️</span>Configurações</button>
       <button class="sheet-item" data-page="logsesp"><span class="si">📝</span>Logs da máquina</button>
@@ -875,7 +1120,6 @@ const db = firebase.database();
 const $  = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const espera = ms => new Promise(r => setTimeout(r, ms));
 const agoraSec = () => Math.floor(Date.now() / 1000);
 const toSec = ts => { const n = Number(ts); return !n || !isFinite(n) ? 0 : n > 1e12 ? Math.floor(n / 1000) : Math.floor(n); };
 const brl = n => Number(n || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -984,9 +1228,17 @@ const NIVEL = { info:{t:'Info',c:'primary'}, warn:{t:'Alerta',c:'warn'}, warning
 const ENDPOINT = { 'payments/search':'Consulta de pagamentos', refunds:'Estorno' };
 const TIPO_EV = { queda:{ic:'📡',t:'Ficou offline'}, sem_energia:{ic:'🔌',t:'Ficou sem energia'}, reinicio:{ic:'🔄',t:'Reiniciou'} };
 
+const TITULOS = {
+  geral:'Visão Geral', bomba:'Controle da Bomba', multigarrafao:'Multi-garrafão',
+  transacoes:'Transações', estornos:'Estornos', relatorios:'Relatórios',
+  conexao:'Conexão', logsesp:'Logs ESP', logsapi:'Logs API',
+  config:'Configurações', ota:'Atualização OTA'
+};
+
+const VALOR_LIBERACAO_MANUAL = 3.00;
 const isManual = t => t.origem === 'manual_dash' || String(t.id || '').startsWith('manual');
-const valorTx = t => isManual(t) ? 0 : (Number(t.valor) || 0);
-const quandoTx = t => toSec(t.data_pagamento_utc) || toSec(t.processado_em);
+const valorTx = t => Number(t.valor) || (isManual(t) ? VALOR_LIBERACAO_MANUAL : 0);
+const quandoTx = t => toSec(t.bomba_inicio) || toSec(t.data_pagamento_utc) || toSec(t.processado_em);
 const motivoTx = t => t.motivo_estorno || t.motivo || LEGADO[t.origem] || (t.status === 'ignorado_fora_da_janela' ? 'fora_da_janela' : '');
 const precisaDecisao = t => t.status === 'aguardando_autorizacao' || t.status === 'ignorado_fora_da_janela';
 const statusInfo = t => STATUS[t.status] || { l: t.status || '—', c: '' };
@@ -996,6 +1248,7 @@ let S = novoEstado();
 const F = { busca:'', status:'todos', motivo:'todos', esp:'todos', api:'todos', hist:'todos', rel:new Set() };
 let offs = [], tickTimer = null, netTimer = null, anoTimer = null;
 let bombaDesde = null, bombaAnterior = null, cmd = null, esperaTempo = null, esperaRegras = null;
+let sessaoManualBomba = null;
 let notifSessao = [], espOnlineAnterior = null, jaNotificadas = new Set(), sessaoInicio = agoraSec();
 let relatorio = [], relMeta = null;
 let ocultar = lsGet('va_ocultar', '0') === '1';
@@ -1027,7 +1280,7 @@ function iniciarDados() {
     if (v) $('#net-banner').hidden = true;
     else netTimer = setTimeout(() => { $('#net-banner').hidden = false; }, 4000);
   });
-  listen(db.ref('/status'), 'status', v => { S.status = v || {}; trackBomba(); avancarCmd(); checarAplicado(); renderStatus(); });
+  listen(db.ref('/status'), 'status', v => { S.status = v || {}; trackBomba(); avancarCmd(); renderStatus(); renderConexao(); renderSeguranca(); });
   listen(db.ref('/config'), 'configurações', v => { S.config = v || {}; renderConfig(); renderRegras(); renderSeguranca(); renderStatus(); });
   listen(db.ref('/comandos'), 'comandos', v => { S.comandos = v || {}; avancarCmd(); });
   listen(db.ref('/developer'), 'atualização', v => { S.dev = v || {}; renderOta(); });
@@ -1042,7 +1295,7 @@ function pararDados() {
   offs.forEach(f => f()); offs = [];
   clearInterval(anoTimer); anoTimer = null;
   S = novoEstado();
-  cmd = null; bombaDesde = null; bombaAnterior = null; notifSessao = []; jaNotificadas = new Set(); espOnlineAnterior = null;
+  cmd = null; bombaDesde = null; bombaAnterior = null; sessaoManualBomba = null; notifSessao = []; jaNotificadas = new Set(); espOnlineAnterior = null;
 }
 async function carregarAno() {
   try {
@@ -1053,7 +1306,7 @@ async function carregarAno() {
       const v = c.val(); if (!v || typeof v !== 'object') return;
       const t = { ...v, id: v.id != null ? String(v.id) : c.key };
       if (quandoTx(t) < ini) return;
-      if (t.status === 'liberado' && !isManual(t)) { liq += valorTx(t); n++; }
+      if (t.status === 'liberado') { liq += valorTx(t); n++; }
       if (t.status === 'estornado') est += Number(t.valor_estornado || t.valor) || 0;
     });
     S.ano = { liq, est, n };
@@ -1071,8 +1324,36 @@ function estadoEsp() {
 const tempoBomba = () => Number(S.status.tempo_bomba_aplicado) || Number(S.config.tempo_bomba_seg) || 30;
 function trackBomba() {
   const ativa = !!S.status.bomba_ativa;
-  if (ativa && bombaAnterior === false) bombaDesde = Date.now();
-  if (!ativa) bombaDesde = null;
+  const agoraMs = Date.now();
+  // Só classifica como manual quando a ligação foi solicitada pelo botão do painel.
+  if (ativa && bombaAnterior === false) {
+    bombaDesde = agoraMs;
+    if (cmd && cmd.alvo === true && cmd.path === 'ligar_bomba' && !sessaoManualBomba) {
+      const ref = db.ref('/transacoes').push();
+      const inicio = Math.floor(agoraMs / 1000);
+      sessaoManualBomba = { id: ref.key, ref, inicio, inicioMs: agoraMs };
+      const registro = {
+        id: ref.key, status: 'liberado', origem: 'manual_dash', motivo: 'manual',
+        valor: VALOR_LIBERACAO_MANUAL, moeda: 'BRL', processado_em: inicio,
+        bomba_inicio: inicio, bomba_fim: null, duracao_segundos: null,
+        tempo_bomba_configurado_seg: tempoBomba(), garrafoes: 1,
+        operador: auth.currentUser?.email || 'painel',
+        descricao: 'Liberação manual da bomba pelo painel'
+      };
+      ref.set(registro).catch(err => toast('A bomba foi ligada, mas não foi possível salvar a venda manual no Firebase: ' + msgErro(err), 'error'));
+    }
+  }
+  if (!ativa && bombaAnterior === true) {
+    bombaDesde = null;
+    if (sessaoManualBomba) {
+      const fimMs = agoraMs, fim = Math.floor(fimMs / 1000);
+      const duracao = Math.max(0, Math.round((fimMs - sessaoManualBomba.inicioMs) / 1000));
+      sessaoManualBomba.ref.update({ bomba_fim: fim, duracao_segundos: duracao, bomba_status: 'finalizada' })
+        .catch(err => toast('Não foi possível finalizar o registro da liberação manual: ' + msgErro(err), 'error'));
+      sessaoManualBomba = null;
+    }
+  }
+  if (!ativa && bombaAnterior !== true) bombaDesde = null;
   bombaAnterior = ativa;
 }
 function textoRestante() {
@@ -1127,6 +1408,7 @@ function renderStatus() {
   else if (heap < HEAP_MIN || (bloco && bloco < BLOCO_MIN)) { hEl.className = 'badge warn'; hEl.textContent = 'Memória baixa'; }
   else { hEl.className = 'badge success'; hEl.textContent = 'Saudável'; }
   renderBomba();
+  if (typeof window.__mgUpdate === 'function') window.__mgUpdate();
 }
 
 function linhaDet(rot, valor) { return valor ? `<div><span>${esc(rot)}</span><b>${esc(valor)}</b></div>` : ''; }
@@ -1146,8 +1428,14 @@ function txRow(t, opts = {}) {
   const det = `<div class="det">
     ${linhaDet('Pago em', fmtData(t.data_pagamento_utc))}
     ${linhaDet('Processado em', fmtData(t.processado_em))}
+    ${linhaDet('Início da bomba', fmtData(t.bomba_inicio))}
+    ${linhaDet('Fim da bomba', fmtData(t.bomba_fim))}
+    ${linhaDet('Duração da bomba', t.duracao_segundos != null ? `${Number(t.duracao_segundos)} segundos` : (isManual(t) ? 'Em andamento / aguardando fim' : ''))}
+    ${linhaDet('Valor registrado', isManual(t) ? brl(valorTx(t)) : '')}
+    ${linhaDet('Operador', t.operador || '')}
     ${linhaDet('Motivo', MOTIVO[mot] || mot)}
     ${linhaDet('Origem', ORIGEM[t.origem] || t.origem)}
+    ${linhaDet('Garrafões', t.garrafoes != null ? String(t.garrafoes) : '')}
     ${linhaDet('Valor esperado', t.valor_esperado != null ? brl(t.valor_esperado) : '')}
     ${linhaDet('Estornado em', fmtData(t.estornado_em) !== '—' ? fmtData(t.estornado_em) : '')}
     ${linhaDet('Valor estornado', t.valor_estornado != null ? brl(t.valor_estornado) : '')}
@@ -1176,17 +1464,18 @@ function txRow(t, opts = {}) {
     data_invalida: 'data ilegível', multi_garrafoes: 'múltiplos garrafões',
   };
   const [ic, cor] = ICONE[t.status] || ['•', ''];
-  const sinal = t.status === 'liberado' && !manual ? 'pos' : (t.status === 'estornado' ? 'neg' : '');
-  const prefixo = t.status === 'liberado' && !manual ? '+ ' : (t.status === 'estornado' ? '− ' : '');
+  const sinal = t.status === 'liberado' ? 'pos' : (t.status === 'estornado' ? 'neg' : '');
+  const prefixo = t.status === 'liberado' ? '+ ' : (t.status === 'estornado' ? '− ' : '');
   const titulo = manual ? 'Liberação manual' : (TITULO[t.status] || 'Pagamento');
+  const garraf = Number(t.garrafoes) > 1 ? ` · 🧴 ${t.garrafoes}` : '';
   const extra = CURTO[mot] && t.status !== 'liberado' ? ` · ${CURTO[mot]}` : '';
   return `<li class="row tx${opts.aberto ? ' open' : ''}" data-tx="${esc(t.id)}">
     <span class="ic-circle ${cor}">${ic}</span>
     <div class="row-main">
       <div class="row-title">${esc(titulo)}</div>
-      <div class="row-meta">${fmtCurta(quandoTx(t))}${esc(extra)}${manual ? '' : ' · #' + esc(t.id)}${esc(atraso)}</div>
+      <div class="row-meta">${fmtCurta(quandoTx(t))}${esc(extra)}${manual ? '' : ' · #' + esc(t.id)}${esc(garraf)}${esc(atraso)}</div>
     </div>
-    <div class="row-end"><span class="row-val ${sinal}">${manual ? '—' : prefixo + brl(t.valor)}</span><span class="badge ${st.c}">${esc(st.l)}</span></div>
+    <div class="row-end"><span class="row-val ${sinal}">${prefixo + brl(valorTx(t))}</span><span class="badge ${st.c}">${esc(st.l)}</span></div>
     ${det}
   </li>`;
 }
@@ -1198,29 +1487,36 @@ function renderTxTudo() {
   renderDinheiro();
   renderNotificacoes();
   renderBadges();
+  if (typeof window.__mgUpdate === 'function') window.__mgUpdate();
 }
 
 function mascara(v) { return ocultar ? 'R$ •••••' : brl(v); }
 
 function renderDinheiro() {
   const hoje = dayKey(agoraSec()), mes = hoje.slice(0, 7);
-  let d = 0, dn = 0, m = 0, mn = 0, est = 0;
+  let pixHoje = 0, manualHoje = 0, pixMes = 0, manualMes = 0, est = 0;
   for (const t of S.tx) {
     const k = dayKey(quandoTx(t));
-    if (t.status === 'liberado' && !isManual(t)) {
-      if (k === hoje) { d += valorTx(t); dn++; }
-      if (k.startsWith(mes)) { m += valorTx(t); mn++; }
+    if (t.status === 'liberado') {
+      if (k === hoje) { if (isManual(t)) manualHoje += valorTx(t); else pixHoje += valorTx(t); }
+      if (k.startsWith(mes)) { if (isManual(t)) manualMes += valorTx(t); else pixMes += valorTx(t); }
     }
     if (t.status === 'estornado' && dayKey(toSec(t.estornado_em) || quandoTx(t)).startsWith(mes)) est += Number(t.valor_estornado || t.valor) || 0;
   }
-  $('#cash-hoje').textContent = mascara(d);
-  $('#cash-hoje-s').textContent = `${dn} PIX liberado${dn === 1 ? '' : 's'}`;
-  $('#cash-mes').textContent = mascara(m);
-  $('#cash-mes-s').textContent = `${mn} PIX no mês`;
-  $('#cash-ano').textContent = S.ano ? mascara(S.ano.liq) : '…';
-  $('#cash-ano-s').textContent = S.ano ? `${S.ano.n} PIX no ano` : 'calculando…';
+  const totalHoje = pixHoje + manualHoje, totalMes = pixMes + manualMes;
+  $('#cash-hoje').textContent = mascara(totalHoje);
+  $('#cash-hoje-s').textContent = `${mascara(pixHoje)} no Pix + ${mascara(manualHoje)} manual`;
+  $('#cash-pix-hoje').textContent = mascara(pixHoje);
+  $('#cash-pix-hoje-s').textContent = `${S.tx.filter(t => t.status === 'liberado' && !isManual(t) && dayKey(quandoTx(t)) === hoje).length} pagamento(s)`;
+  $('#cash-manual-hoje').textContent = mascara(manualHoje);
+  $('#cash-manual-hoje-s').textContent = `${S.tx.filter(t => t.status === 'liberado' && isManual(t) && dayKey(quandoTx(t)) === hoje).length} liberação(ões) × R$ 3,00`;
+  $('#cash-mes').textContent = mascara(totalMes);
+  $('#cash-mes-s').textContent = `${mascara(pixMes)} Pix + ${mascara(manualMes)} manual`;
+  const totalAno = S.ano ? S.ano.liq : null;
+  $('#cash-ano').textContent = totalAno == null ? '…' : mascara(totalAno);
+  $('#cash-ano-s').textContent = S.ano ? `${S.ano.n} liberações no ano (Pix + manual)` : 'calculando…';
   $('#cash-est').textContent = `Estornado no mês: ${mascara(est)}`;
-  $('#cash-liq').textContent = `Líquido do mês: ${mascara(m)}`;
+  $('#cash-liq').textContent = `Líquido do mês: ${mascara(totalMes - est)}`;
   $('#olho-ic').textContent = ocultar ? '🙈' : '👁️';
   $('#olho-txt').textContent = ocultar ? 'Mostrar' : 'Ocultar';
   $('#btn-olho').setAttribute('aria-pressed', ocultar ? 'true' : 'false');
@@ -1229,7 +1525,7 @@ function renderDinheiro() {
 function renderResumoGeral() {
   const hoje = dayKey(agoraSec());
   const libs = S.tx.filter(t => t.status === 'liberado' && dayKey(quandoTx(t)) === hoje);
-  kpi('hoje', S.ok['transações'] ? String(libs.length) : '—', `${mascara(libs.filter(t => !isManual(t)).reduce((a, t) => a + valorTx(t), 0))} recebidos`);
+  kpi('hoje', S.ok['transações'] ? String(libs.length) : '—', `${mascara(libs.filter(t => !isManual(t)).reduce((a, t) => a + valorTx(t), 0))} Pix + ${mascara(libs.filter(isManual).reduce((a, t) => a + valorTx(t), 0))} manual`);
   $('#recentes').innerHTML = S.tx.length
     ? S.tx.slice(0, 5).map(t => txRow(t, { acoes:false })).join('')
     : `<li class="empty">${S.ok['transações'] ? 'Nenhuma transação ainda.' : 'Carregando…'}</li>`;
@@ -1275,7 +1571,9 @@ function renderBadges() {
 
 function renderBomba() {
   const e = estadoEsp(), ligada = !!S.status.bomba_ativa;
-  $('#orb').classList.toggle('on', ligada);
+  const orbEl = $('#orb');
+  if (!orbEl) return;
+  orbEl.classList.toggle('on', ligada);
   $('#orb-main').textContent = !e.carregado ? '…' : ligada ? 'Ligada' : 'Desligada';
   $('#orb-sub').textContent = ligada ? textoRestante() : '';
   $('#bomba-info').textContent = `Cada liberação dura ${tempoBomba()} segundos.`;
@@ -1324,8 +1622,10 @@ function avancarCmd() {
 }
 
 function renderCmd() {
+  const box = $('#cmd-box');
+  if (!box) return;
   $('#cmd-empty').hidden = !!cmd;
-  $('#cmd-box').hidden = !cmd;
+  box.hidden = !cmd;
   if (!cmd) return;
   $('#cmd-title').textContent = cmd.alvo ? '💧 Ligar bomba' : '⏹ Desligar bomba';
   const nomes = ['Comando enviado', 'Recebido pela máquina', cmd.alvo ? 'Bomba ligada' : 'Bomba desligada'];
@@ -1396,21 +1696,19 @@ function renderRegras() {
   const c = S.config;
   const lib = c.liberar_ate_seg != null ? c.liberar_ate_seg : 120;
   const jan = c.janela_estorno_min != null ? c.janela_estorno_min : 10;
-  const av = c.estorno_auto_valor_incorreto !== false;
-  const ap = c.estorno_auto_sistema_pausado !== false;
-  const set = (el, v) => { if (el.dataset.dirty !== '1' && document.activeElement !== el) el.value = v; };
+  const set = (el, v) => { if (el && el.dataset.dirty !== '1' && document.activeElement !== el) el.value = v; };
   set($('#r-liberar'), lib); set($('#r-liberar-range'), Math.min(600, lib));
   set($('#r-janela'), jan); set($('#r-janela-range'), Math.min(120, jan));
-  if (!$('#r-auto-valor').dataset.dirty) $('#r-auto-valor').checked = av;
-  if (!$('#r-auto-pausado').dataset.dirty) $('#r-auto-pausado').checked = ap;
-  if (!$('#r-liberar-voltar').dataset.dirty) $('#r-liberar-voltar').checked = c.liberar_apos_voltar === true;
+  if ($('#r-auto-valor') && !$('#r-auto-valor').dataset.dirty) $('#r-auto-valor').checked = c.estorno_auto_valor_incorreto !== false;
+  if ($('#r-auto-pausado') && !$('#r-auto-pausado').dataset.dirty) $('#r-auto-pausado').checked = c.estorno_auto_sistema_pausado !== false;
+  if ($('#r-liberar-voltar') && !$('#r-liberar-voltar').dataset.dirty) $('#r-liberar-voltar').checked = c.liberar_apos_voltar === true;
   textoRegras();
 }
 
 function renderSeguranca() {
   const c = S.config, s = S.status;
-  const set = (el, v) => { if (el.dataset.dirty !== '1' && document.activeElement !== el) el.value = v; };
-  if (!$('#s-simulacao').dataset.busy) $('#s-simulacao').checked = c.modo_simulacao === true;
+  const set = (el, v) => { if (el && el.dataset.dirty !== '1' && document.activeElement !== el) el.value = v; };
+  if ($('#s-simulacao') && !$('#s-simulacao').dataset.busy) $('#s-simulacao').checked = c.modo_simulacao === true;
   set($('#s-hora'), c.max_estornos_hora != null ? c.max_estornos_hora : 3);
   set($('#s-dia'), c.max_estornos_dia != null ? c.max_estornos_dia : 10);
   set($('#s-pausa'), c.pausa_apos_entrega_seg != null ? c.pausa_apos_entrega_seg : 90);
@@ -1420,819 +1718,605 @@ function renderSeguranca() {
   $('#sg-cobertura').textContent = s.cobertura_desde ? fmtCurta(s.cobertura_desde) : '—';
   const ativo = s.freio_ativo === true;
   $('#freio-banner').hidden = !ativo;
-  $('#freio-txt').textContent = ativo
-    ? `Freio ativado: ${s.freio_motivo || 'limite atingido'}. Nenhum estorno automático até você liberar. Os casos vão para "Aguardando sua decisão".`
-    : '';
-  $('#sim-banner').hidden = !(s.modo_simulacao_aplicado === true || c.modo_simulacao === true);
-  textoSeguranca();
-}
-
-function textoSeguranca() {
-  const h = Number($('#s-hora').value) || 3, d = Number($('#s-dia').value) || 10;
-  const p = Number($('#s-pausa').value) || 0, pc = Number($('#s-percent').value) || 20;
-  $('#sg1').innerHTML = `🛑 <span>Para tudo se passar de <b>${h}</b> estornos numa hora, <b>${d}</b> no dia, ou <b>${pc}%</b> das vendas do dia</span>`;
-  $('#sg2').innerHTML = `⏸️ <span>Nada de estorno automático nos <b>${p} s</b> seguintes a uma liberação de água</span>`;
+  if (ativo) $('#freio-txt').textContent = `Freio ativado: ${s.freio_motivo || 'motivo não informado'}. Nenhum estorno automático será feito.`;
+  $('#sim-banner').hidden = c.modo_simulacao !== true;
 }
 
 function textoRegras() {
-  const lib = Number($('#r-liberar').value) || 120, jan = Number($('#r-janela').value) || 10;
-  const av = $('#r-auto-valor').checked, ap = $('#r-auto-pausado').checked, lv = $('#r-liberar-voltar').checked;
-  $('#rg1').innerHTML = `💧 <span>PIX com valor certo, pago <b>com a máquina atendendo</b> e processado em até <b>${lib} s</b> → libera a água${lv ? ' <b>(e também logo depois de ela voltar)</b>' : ''}</span>`;
-  $('#rg2').innerHTML = `↩️ <span>Máquina estava fora do ar e o PIX chegou em até <b>${jan} min</b> → estorno automático, sem água</span>`;
-  $('#rg3').innerHTML = `⚠️ <span>Chegou depois de <b>${jan} min</b> → aguarda a sua decisão no painel</span>`;
-  $('#rg4').innerHTML = `💰 <span>Valor diferente → <b>${av ? 'estorno automático' : 'aguarda a sua decisão'}</b></span>`;
-  $('#rg5').innerHTML = `⏸️ <span>Sistema pausado → <b>${ap ? 'estorno automático' : 'aguarda a sua decisão'}</b></span>`;
+  const lib = Number($('#r-liberar').value) || 120;
+  const jan = Number($('#r-janela').value) || 10;
+  const av = $('#r-auto-valor').checked;
+  const ap = $('#r-auto-pausado').checked;
+  $('#rg1').innerHTML = `✅ Libera água se o PIX chegar em até <b>${lib} s</b> do pagamento.`;
+  $('#rg2').innerHTML = `↩️ Se o PIX chegar com a máquina offline e dentro de <b>${jan} min</b>, o estorno é automático.`;
+  $('#rg3').innerHTML = `⏱️ Passados <b>${jan} min</b> do pagamento, o estorno deixa de ser automático e fica aguardando você.`;
+  $('#rg4').innerHTML = av ? '💸 PIX com valor diferente do configurado é <b>estornado automaticamente</b>.' : '✋ PIX com valor diferente do configurado <b>fica aguardando sua decisão</b>.';
+  $('#rg5').innerHTML = ap ? '⏸️ PIX recebidos com o sistema pausado são <b>estornados automaticamente</b>.' : '✋ PIX recebidos com o sistema pausado <b>ficam aguardando sua decisão</b>.';
 }
 
-async function enfileirarEstorno(t, motivo, campos = {}) {
-  const agora = agoraSec(), email = auth.currentUser?.email || '', id = t.id;
-  const up = {};
-  up[`/fila_estornos/${id}`] = { motivo, tentativas: 0, proxima_tentativa: 0, criado_em: agora, autorizado_por: email };
-  up[`/transacoes/${id}/status`] = 'estorno_pendente';
-  up[`/transacoes/${id}/motivo_estorno`] = motivo;
-  up[`/transacoes/${id}/tentativas`] = 0;
-  up[`/transacoes/${id}/ultimo_erro`] = '';
-  up[`/transacoes/${id}/id`] = id;
-  if (t.valor != null) up[`/transacoes/${id}/valor`] = t.valor;
-  for (const [k, v] of Object.entries(campos)) up[`/transacoes/${id}/${k}`] = v;
-  await db.ref().update(up);
-}
-
-async function acaoTx(acao, id) {
-  const t = S.tx.find(x => String(x.id) === String(id));
-  if (!t) return;
-  const email = auth.currentUser?.email || '', agora = agoraSec();
-  try {
-    if (acao === 'autorizar') {
-      if (!await pedirSenha('Autorizar estorno',
-        `Devolver ${brl(t.valor)} do PIX #${id} para o cliente? Digite sua senha para confirmar.`, 'Autorizar estorno')) return;
-      await enfileirarEstorno(t, 'autorizado_usuario', { autorizado_por: email, autorizado_em: agora });
-      toast('Estorno autorizado. A máquina vai processar em instantes.', 'success');
-    } else if (acao === 'recusar') {
-      if (!await pedirSenha('Recusar estorno',
-        `O valor de ${brl(t.valor)} fica na conta e este PIX não será devolvido. Digite sua senha para confirmar.`, 'Recusar estorno')) return;
-      await db.ref('/transacoes/' + id).update({ status: 'estorno_recusado', recusado_por: email, recusado_em: agora, id: String(id) });
-      toast('Estorno recusado.', 'success');
-    } else if (acao === 'repetir') {
-      if (!await pedirSenha('Tentar o estorno de novo',
-        `Nova tentativa de devolver ${brl(t.valor)} do PIX #${id}. Digite sua senha para confirmar.`, 'Tentar de novo')) return;
-      await enfileirarEstorno(t, t.motivo_estorno || 'autorizado_usuario', { reenviado_por: email, reenviado_em: agora });
-      toast('Nova tentativa enviada para a máquina.', 'success');
-    }
-  } catch (err) { toast('Não foi possível concluir. ' + msgErro(err), 'error'); }
+function renderConfig() {
+  const c = S.config;
+  const ligado = c.ligado !== false;
+  if ($('#cfg-ligado') && !$('#cfg-ligado').dataset.busy) $('#cfg-ligado').checked = ligado;
+  $('#cfg-ligado-txt').textContent = !S.ok['configurações'] ? '—' : ligado ? 'Sistema ligado e aceitando pagamentos.' : 'Sistema pausado. PIX recebidos serão tratados conforme as regras.';
+  $('#cfg-valor-atual').textContent = c.valor != null ? brl(c.valor) : '—';
+  $('#cfg-tempo-atual').textContent = c.tempo_bomba_seg != null ? `${c.tempo_bomba_seg} s` : '—';
+  if (esperaTempo !== 'input' && document.activeElement !== $('#cfg-tempo') && document.activeElement !== $('#cfg-tempo-range')) {
+    $('#cfg-tempo').value = c.tempo_bomba_seg != null ? c.tempo_bomba_seg : 30;
+    $('#cfg-tempo-range').value = c.tempo_bomba_seg != null ? c.tempo_bomba_seg : 30;
+  }
+  $$('#tempo-presets .chip').forEach(ch => ch.classList.toggle('active', Number(ch.dataset.v) === Number($('#cfg-tempo').value)));
 }
 
 function renderConexao() {
   const e = estadoEsp(), s = S.status;
+  $('#cx-estado').textContent = e.carregado ? (e.on ? 'Online' : 'Offline') : '—';
   $('#cx-rssi').textContent = forcaSinal(s.rssi);
   $('#cx-ip').textContent = s.ip || '—';
-  const ultimaVolta = S.conexao.find(ev => toSec(ev.fim));
-  if (e.on) {
-    const desde = Math.max(toSec(ultimaVolta?.fim) || 0, agoraSec() - (Number(s.uptime_seg) || 0));
-    $('#cx-estado').textContent = desde ? `Online desde ${fmtCurta(desde)}` : 'Online';
-  } else {
-    $('#cx-estado').textContent = e.hb ? `Sem sinal ${relTime(e.hb)}` : 'Sem sinal';
+  const sete = agoraSec() - 7 * 86400;
+  const arr = S.conexao.filter(ev => (toSec(ev.fim) || toSec(ev.timestamp)) >= sete);
+  let quedas = 0, tempoOff = 0, reinicios = 0, energia = 0;
+  for (const ev of arr) {
+    if (ev.tipo === 'queda') { quedas++; tempoOff += Number(ev.duracao_seg) || 0; }
+    if (ev.tipo === 'reinicio') reinicios++;
+    if (ev.tipo === 'sem_energia') energia++;
   }
-  const lim = agoraSec() - 7 * 86400;
-  const ult = S.conexao.filter(ev => (toSec(ev.timestamp) || toSec(ev.fim)) >= lim);
-  const quedas = ult.filter(ev => ev.tipo === 'queda');
-  $('#cx-quedas').textContent = quedas.length;
-  $('#cx-tempo').textContent = duracao(quedas.reduce((a, ev) => a + Math.max(0, Number(ev.duracao_seg) || 0), 0));
-  $('#cx-reinicios').textContent = ult.filter(ev => ev.tipo === 'reinicio').length + quedas.reduce((a, ev) => a + (Number(ev.reinicios) || 0), 0);
-  $('#cx-energia').textContent = ult.filter(ev => ev.tipo === 'sem_energia').length;
-  $('#cx-list').innerHTML = S.conexao.length ? S.conexao.map(ev => {
-    const t = TIPO_EV[ev.tipo] || { ic: '•', t: ev.tipo || 'Evento' };
-    const extras = [];
-    if (Number(ev.tentativas_wifi)) extras.push(`${ev.tentativas_wifi} tentativas de Wi-Fi`);
-    if (Number(ev.reinicios)) extras.push(`${ev.reinicios} reinício(s)`);
-    if (ev.causa_chip) extras.push(`chip: ${ev.causa_chip}`);
-    return `<li class="row"><span class="ev-ic">${t.ic}</span>
-      <div class="row-main">
-        <div class="row-title">${esc(t.t)} · ${esc(duracao(ev.duracao_seg))}</div>
-        <div class="row-meta">Das ${fmtCurta(ev.inicio)} às ${fmtCurta(ev.fim)} · ${esc(ev.motivo || '—')}</div>
-        ${extras.length ? `<div class="row-meta">${esc(extras.join(' · '))}</div>` : ''}
-      </div></li>`;
-  }).join('') : `<li class="empty">${S.ok['histórico de conexão'] ? 'Nenhuma queda registrada ✅' : 'Carregando…'}</li>`;
+  $('#cx-quedas').textContent = String(quedas);
+  $('#cx-tempo').textContent = duracao(tempoOff);
+  $('#cx-reinicios').textContent = String(reinicios);
+  $('#cx-energia').textContent = String(energia);
+  $('#cx-list').innerHTML = S.conexao.length ? S.conexao.slice(0, 100).map(ev => {
+    const t = TIPO_EV[ev.tipo] || { ic: '📡', t: ev.tipo || '—' };
+    const dur = ev.duracao_seg != null ? ` · ${duracao(ev.duracao_seg)}` : '';
+    return `<li class="row"><span class="ic-circle">${t.ic}</span>
+      <div class="row-main"><div class="row-title">${esc(t.t)}${esc(dur)}</div>
+      <div class="row-meta">${fmtCurta(ev.inicio || ev.timestamp)}${ev.motivo ? ' · ' + esc(ev.motivo) : ''}</div></div></li>`;
+  }).join('') : `<li class="empty">Sem eventos.</li>`;
 }
 
 function renderLogsEsp() {
-  const lista = S.logsEsp.filter(l => F.esp === 'todos' || l.nivel === F.esp || (F.esp === 'warn' && l.nivel === 'warning'));
-  $('#esp-list').innerHTML = lista.length ? lista.map(l => {
+  const arr = S.logsEsp.filter(l => F.esp === 'todos' || l.nivel === F.esp || (F.esp === 'warn' && l.nivel === 'warning'));
+  $('#esp-list').innerHTML = arr.length ? arr.slice(0, 100).map(l => {
     const n = NIVEL[l.nivel] || { t: l.nivel || '—', c: '' };
-    return `<li class="row log"><span class="ldot ${n.c}"></span>
-      <div class="row-main"><div class="clamp">${esc(l.mensagem || '—')}</div><div class="row-meta">${fmtData(l.timestamp)}</div></div>
-      <span class="badge ${n.c}">${esc(n.t)}</span></li>`;
-  }).join('') : `<li class="empty">${S.ok['logs da ESP'] ? 'Nenhum evento registrado.' : 'Carregando…'}</li>`;
+    return `<li class="row log" data-log><span class="ldot ${n.c}"></span><div class="row-main">
+      <div class="clamp">${esc(l.mensagem || '—')}</div>
+      <div class="row-meta">${fmtData(l.timestamp)} · ${esc(n.t)}</div></div></li>`;
+  }).join('') : `<li class="empty">Sem eventos.</li>`;
 }
 
 function renderLogsApi() {
-  const lista = S.logsApi.filter(l => F.api === 'todos' || l.endpoint === F.api);
-  $('#api-list').innerHTML = lista.length ? lista.map(l => {
-    const c = Number(l.http_code);
-    const jsonRuim = /^JSON/i.test(l.detalhe || '');
-    const cls = (c >= 400 && c < 500) ? 'warn' : 'error';
-    const cod = jsonRuim ? 'Resposta inválida' : c > 0 ? `HTTP ${c}` : 'Sem conexão';
-    const nome = ENDPOINT[l.endpoint] || l.endpoint || 'API';
-    const detalhe = l.detalhe || (c > 0 ? `${nome}: resposta inesperada do Mercado Pago` : `${nome}: não foi possível conectar ao Mercado Pago`);
-    return `<li class="row log"><span class="ldot ${cls}"></span>
-      <div class="row-main"><div class="clamp">${esc(detalhe)}</div><div class="row-meta">${esc(nome)} · ${fmtData(l.timestamp)}</div></div>
-      <span class="badge ${cls}">${esc(cod)}</span></li>`;
-  }).join('') : `<li class="empty">${S.ok['logs da API'] ? 'Nenhuma falha registrada ✅' : 'Carregando…'}</li>`;
-}
-
-function notificacoes() {
-  const lim = agoraSec() - 7 * 86400, out = [];
-  for (const t of S.tx) {
-    const v = brl(t.valor), mot = MOTIVO[motivoTx(t)] || '';
-    if (t.status === 'liberado') {
-      const ts = toSec(t.processado_em); if (ts < lim) continue;
-      out.push(isManual(t)
-        ? { id:'t'+t.id, ts, ic:'💧', t:'Bomba ligada manualmente', s:(t.autorizado_por ? `por ${t.autorizado_por} · ` : '') + fmtCurta(ts), go:'transacoes' }
-        : { id:'t'+t.id, ts, ic:'💰', t:`PIX recebido: ${v}`, s:`Água liberada · ${fmtCurta(ts)}`, go:'transacoes' });
-    } else if (t.status === 'estornado') {
-      const ts = toSec(t.estornado_em) || toSec(t.processado_em); if (ts < lim) continue;
-      out.push({ id:'e'+t.id, ts, ic:'↩️', t:`Estorno realizado: ${v}`, s:`${mot} · ${fmtCurta(ts)}`, go:'estornos' });
-    } else if (precisaDecisao(t)) {
-      const ts = toSec(t.processado_em); if (ts < lim) continue;
-      out.push({ id:'d'+t.id, ts, ic:'⚠️', t:`PIX aguardando sua decisão: ${v}`, s:`${mot} · ${fmtCurta(ts)}`, go:'estornos' });
-    } else if (t.status === 'estorno_falhou') {
-      const ts = toSec(t.processado_em); if (ts < lim) continue;
-      out.push({ id:'f'+t.id, ts, ic:'❌', t:`Estorno falhou: ${v}`, s: t.ultimo_erro || mot, go:'estornos' });
-    }
-  }
-  for (const ev of S.conexao) {
-    const ts = toSec(ev.timestamp) || toSec(ev.fim); if (ts < lim) continue;
-    const tp = TIPO_EV[ev.tipo] || { ic:'•', t:'Evento de conexão' };
-    out.push({ id:'c'+ts+ev.tipo, ts, ic:tp.ic, t:`${tp.t} · ${duracao(ev.duracao_seg)}`, s:`${fmtCurta(ev.inicio)} → ${fmtCurta(ev.fim)} · ${ev.motivo || ''}`, go:'conexao' });
-  }
-  out.push(...notifSessao);
-  return out.sort((a, b) => b.ts - a.ts).slice(0, 60);
-}
-
-function renderNotificacoes() {
-  const itens = notificacoes();
-  const lida = Number(lsGet('va_lidas', '0')) || 0;
-  const novas = itens.filter(n => n.ts > lida).length;
-  const c = $('#bell-count');
-  c.hidden = novas === 0;
-  c.textContent = novas > 99 ? '99+' : novas;
-  $('#np-list').innerHTML = itens.length ? itens.map(n => `
-    <li class="np-item${n.ts > lida ? ' nova' : ''}" data-go="${esc(n.go || 'geral')}">
-      <span class="np-ic">${n.ic}</span>
-      <div><div class="np-t">${esc(n.t)}</div><div class="np-s">${esc(n.s || '')}</div></div>
-    </li>`).join('') : `<li class="empty">Nada por aqui ainda.</li>`;
-  if ('Notification' in window && Notification.permission === 'granted') {
-    for (const n of itens) {
-      if (n.ts >= sessaoInicio && !jaNotificadas.has(n.id)) {
-        jaNotificadas.add(n.id);
-        try { new Notification('Janaína', { body: `${n.t}\n${n.s || ''}` }); } catch {}
-      } else jaNotificadas.add(n.id);
-    }
-  }
-  $('#np-info').textContent = novas ? `${novas} não lida${novas === 1 ? '' : 's'}` : 'tudo lido';
-  $('#np-alertas').hidden = !('Notification' in window) || Notification.permission === 'granted';
-}
-
-function setSeLivre(el, v) { if (el.dataset.dirty !== '1' && document.activeElement !== el) el.value = v; }
-
-function renderConfig() {
-  const c = S.config;
-  const sw = $('#cfg-ligado');
-  if (!sw.dataset.busy) sw.checked = c.ligado !== false;
-  $('#cfg-ligado-txt').textContent = c.ligado === false
-    ? (c.estorno_auto_sistema_pausado === false ? 'Pausado: PIX recebidos ficam aguardando a sua decisão.' : 'Pausado: todo PIX recebido é estornado automaticamente.')
-    : 'Ativo: pagamentos liberam água automaticamente.';
-  $('#cfg-valor-atual').textContent = c.valor != null ? brl(c.valor) : '—';
-  $('#cfg-tempo-atual').textContent = c.tempo_bomba_seg != null ? `${c.tempo_bomba_seg} s` : '—';
-  setSeLivre($('#cfg-valor'), c.valor != null ? Number(c.valor).toFixed(2).replace('.', ',') : '');
-  const t = c.tempo_bomba_seg != null ? c.tempo_bomba_seg : 30;
-  setSeLivre($('#cfg-tempo'), t);
-  setSeLivre($('#cfg-tempo-range'), t);
-}
-
-async function salvarConfig(valores, fbEl, resumoFn) {
-  fb(fbEl, 'pending', 'Enviando…');
-  try {
-    await db.ref('/config').update(valores);
-    fb(fbEl, 'ok', 'Enviado ✅');
-    const snap = await db.ref('/config').get();
-    await espera(700);
-    fb(fbEl, 'ok', `Confirmado no Firebase: ${resumoFn(snap.val() || {})} ✅`);
-    return true;
-  } catch (err) {
-    fb(fbEl, 'error', 'Não foi possível salvar. ' + msgErro(err));
-    return false;
-  }
-}
-
-function checarAplicado() {
-  if (esperaTempo && Number(S.status.tempo_bomba_aplicado) === esperaTempo.valor) {
-    clearTimeout(esperaTempo.timer);
-    fb(esperaTempo.fbEl, 'ok', `Aplicado pela máquina: ${esperaTempo.valor} s ✅`);
-    esperaTempo = null;
-  }
-  if (esperaRegras && Number(S.status.janela_estorno_aplicada) === esperaRegras.janela && Number(S.status.liberar_ate_aplicado) === esperaRegras.liberar) {
-    clearTimeout(esperaRegras.timer);
-    fb(esperaRegras.fbEl, 'ok', `Aplicado pela máquina: libera até ${esperaRegras.liberar} s · janela de ${esperaRegras.janela} min ✅`);
-    esperaRegras = null;
-  }
-}
-
-function otaEtapa(d) {
-  const s = String(d.status || '').toLowerCase();
-  if (/sucesso|conclu/.test(s))       return { n: 3, txt:'Atualizada', cls:'success' };
-  if (/erro|falha|fail/.test(s))      return { n: -1, txt:'Falhou', cls:'error' };
-  if (/cancel/.test(s))               return { n: 0, txt:'Cancelada', cls:'' };
-  if (/sem novidade/.test(s))         return { n: 0, txt:'Sem novidade', cls:'warn' };
-  if (/baix|download|instal/.test(s)) return { n: 2, txt:'Baixando…', cls:'primary' };
-  if (/aguard/.test(s) || d.atualizar === true) return { n: 1, txt:'Aguardando a máquina', cls:'primary' };
-  return { n: 0, txt: s ? String(d.status) : 'Sem atualizações', cls: '' };
+  const arr = S.logsApi.filter(l => F.api === 'todos' || l.endpoint === F.api);
+  $('#api-list').innerHTML = arr.length ? arr.slice(0, 100).map(l => {
+    const c = l.http_code >= 500 ? 'error' : 'warn';
+    return `<li class="row log" data-log><span class="ic-circle ${c}">🌐</span>
+      <div class="row-main"><div class="row-title clamp">${esc(ENDPOINT[l.endpoint] || l.endpoint || '—')} · HTTP ${esc(l.http_code)}</div>
+      <div class="row-meta">${fmtData(l.timestamp)} · ${esc(String(l.detalhe || '').slice(0, 160))}</div></div></li>`;
+  }).join('') : `<li class="empty">Sem falhas.</li>`;
 }
 
 function renderOta() {
-  const d = S.dev, e = otaEtapa(d);
-  const b = $('#ota-badge'); b.className = 'badge ' + e.cls; b.textContent = e.txt;
-  $('#ota-quando').textContent = d.ultima_atualizacao ? `Última atualização: ${fmtData(d.ultima_atualizacao)}` : 'Nenhuma atualização registrada';
-  $('#ota-url-atual').textContent = d.firmware_url || '—';
+  const d = S.dev;
+  const status = d.status || '';
+  const pedido = d.atualizar === true;
+  const badge = $('#ota-badge');
+  const map = { 'baixando': ['Baixando', 'primary'], 'sucesso - reiniciando': ['Sucesso', 'success'], 'sem novidade': ['Sem novidade', ''] };
+  let bt = map[status] || (status.startsWith('erro') ? ['Erro', 'error'] : ['—', '']);
+  if (pedido) bt = ['Aguardando', 'primary'];
+  badge.className = 'badge ' + bt[1];
+  badge.textContent = bt[0];
   $('#ota-versao').textContent = S.status.versao || '—';
-  $('#ota-empty').hidden = e.n !== 0;
-  const passos = ['Pedido enviado', 'Baixando e instalando', 'Atualizada e reiniciada'];
-  $('#ota-steps').innerHTML = e.n === 0 ? '' : passos.map((nome, i) => {
-    const j = i + 1;
-    let cls = '', ic = j;
-    if (e.n === -1) { if (j === 1) { cls = 'done'; ic = '✓'; } else if (j === 2) { cls = 'fail'; ic = '!'; } }
-    else if (e.n >= j && !(j === 2 && e.n === 2)) { cls = 'done'; ic = '✓'; }
-    else if (j === 2 && (e.n === 1 || e.n === 2)) { cls = 'now'; ic = ''; }
-    return `<li class="step ${cls}"><span class="ic">${ic}</span>${esc(nome)}</li>`;
-  }).join('');
-  const msg = $('#ota-msg');
-  if (e.n === -1) fb(msg, 'error', `A máquina informou: ${d.status}`);
-  else if (e.n === 3) fb(msg, 'ok', 'Firmware instalado com sucesso ✅');
-  else if (e.txt === 'Sem novidade') fb(msg, 'info', 'O servidor informou que não há versão nova nesse link. Confira o arquivo .bin.');
-  else fb(msg, 'pending', '');
-  $('#ota-btn').disabled = d.atualizar === true && (e.n === 1 || e.n === 2);
-  $('#ota-cancel').hidden = !(d.atualizar === true && e.n === 1);
+  $('#ota-url-atual').textContent = d.firmware_url || '—';
+  $('#ota-quando').textContent = d.ultima_atualizacao ? `Atualizado em ${fmtData(d.ultima_atualizacao)}` : '—';
+  $('#ota-msg').className = 'fb ' + (status.startsWith('erro') ? 'error' : status === 'sucesso - reiniciando' ? 'ok' : 'pending');
+  $('#ota-msg').textContent = status ? `Status: ${status}` : '';
+  $('#ota-cancel').hidden = !pedido;
+  $('#ota-empty').hidden = !!status || pedido;
+  $('#ota-steps').innerHTML = !status && !pedido ? '' : `
+    <li class="step ${pedido ? 'now' : 'done'}"><span class="ic">${pedido ? '•' : '✓'}</span>Pedido enviado</li>
+    <li class="step ${status === 'baixando' ? 'now' : status ? 'done' : ''}"><span class="ic">${status === 'baixando' ? '•' : status ? '✓' : '•'}</span>Baixando</li>
+    <li class="step ${status === 'sucesso - reiniciando' ? 'done' : status.startsWith('erro') ? 'fail' : ''}"><span class="ic">${status === 'sucesso - reiniciando' ? '✓' : status.startsWith('erro') ? '✕' : '•'}</span>Instalado</li>
+  `;
 }
 
-const partesSP = sec => {
-  const p = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23' })
-    .formatToParts(new Date(sec * 1000)).reduce((a, x) => (a[x.type] = x.value, a), {});
-  return p;
-};
-const isoSP = sec => { if (!sec) return ''; const p = partesSP(sec); return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}:${p.second}`; };
-const dataSP = sec => { if (!sec) return ''; const p = partesSP(sec); return `${p.day}/${p.month}/${p.year} ${p.hour}:${p.minute}`; };
-
-function dtLocal(el) { const v = el.value; return v ? Math.floor(new Date(v).getTime() / 1000) : 0; }
-function paraInput(d) {
-  const p = n => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
-}
-function aplicarPeriodo() {
-  const v = $('#rel-periodo').value;
-  if (v === 'custom') return;
-  const agora = new Date(), ini = new Date(), fim = new Date();
-  ini.setHours(0, 0, 0, 0); fim.setHours(23, 59, 0, 0);
-  if (v === 'ontem') { ini.setDate(ini.getDate() - 1); fim.setDate(fim.getDate() - 1); }
-  else if (v === '7') ini.setDate(ini.getDate() - 6);
-  else if (v === '30') ini.setDate(ini.getDate() - 29);
-  else if (v === 'mes') ini.setDate(1);
-  else if (v === 'mespassado') { ini.setMonth(ini.getMonth() - 1, 1); fim.setMonth(fim.getMonth(), 0); }
-  else if (v === 'ano') { ini.setMonth(0, 1); }
-  else if (v === 'anopassado') { ini.setFullYear(ini.getFullYear() - 1, 0, 1); fim.setFullYear(fim.getFullYear() - 1, 11, 31); }
-  $('#rel-de').value = paraInput(ini);
-  $('#rel-ate').value = paraInput(fim);
-}
-
-const GRUPOS = {
-  aprovado: t => t.status === 'liberado',
-  estornado: t => t.status === 'estornado',
-  decisao: precisaDecisao,
-  andamento: t => t.status === 'estorno_pendente' || t.status === 'estorno_falhou',
-  recusado: t => t.status === 'estorno_recusado',
-};
-
-async function gerarRelatorio() {
-  const fbEl = $('#fb-rel'), btn = $('#btn-gerar');
-  const ini = dtLocal($('#rel-de')), fim = dtLocal($('#rel-ate'));
-  if (!ini || !fim || fim <= ini) return fb(fbEl, 'error', 'Confira as datas: a data final precisa ser depois da inicial.');
-  const h1 = Number($('#rel-h1').value), h2 = Number($('#rel-h2').value);
-  if (h2 < h1) return fb(fbEl, 'error', 'A hora final do dia precisa ser maior que a inicial.');
-  btn.disabled = true; btn.textContent = 'Gerando…';
-  fb(fbEl, 'pending', 'Buscando no Firebase…');
-  try {
-    const snap = await db.ref('/transacoes').limitToLast(2000).once('value');
-    const incManual = $('#rel-manual').checked;
-    const grupos = [...F.rel];
-    const linhas = [];
-    snap.forEach(c => {
-      const v = c.val(); if (!v || typeof v !== 'object') return;
-      const t = { ...v, id: v.id != null ? String(v.id) : c.key };
-      const q = quandoTx(t);
-      if (q < ini || q > fim) return;
-      const h = new Date(q * 1000).getHours();
-      if (h < h1 || h > h2) return;
-      if (!incManual && isManual(t)) return;
-      if (grupos.length && !grupos.some(g => GRUPOS[g] && GRUPOS[g](t))) return;
-      linhas.push(t);
-    });
-    linhas.sort((a, b) => quandoTx(a) - quandoTx(b));
-    relatorio = linhas;
-    relMeta = { ini, fim, h1, h2 };
-    fb(fbEl, 'ok', `${linhas.length} transaç${linhas.length === 1 ? 'ão encontrada' : 'ões encontradas'} ✅`);
-    renderRelatorio();
-  } catch (err) {
-    fb(fbEl, 'error', 'Não foi possível gerar. ' + msgErro(err));
-  } finally {
-    btn.disabled = false; btn.textContent = '📊 Gerar relatório';
-  }
-}
-
-function renderRelatorio() {
-  const box = $('#rel-res');
-  box.hidden = false;
-  const bruto = relatorio.filter(t => !isManual(t)).reduce((a, t) => a + valorTx(t), 0);
-  const est = relatorio.filter(t => t.status === 'estornado');
-  const estV = est.reduce((a, t) => a + (Number(t.valor_estornado || t.valor) || 0), 0);
-  $('#r-qtd').textContent = relatorio.length;
-  $('#r-bruto').textContent = `${brl(bruto)} no total`;
-  $('#r-est').textContent = brl(estV);
-  $('#r-est-n').textContent = `${est.length} estorno${est.length === 1 ? '' : 's'}`;
-  $('#r-liq').textContent = brl(bruto - estV);
-  $('#rel-periodo-txt').textContent = `De ${dataSP(relMeta.ini)} até ${dataSP(relMeta.fim)}` + (relMeta.h1 > 0 || relMeta.h2 < 23 ? ` · das ${String(relMeta.h1).padStart(2,'0')}h às ${String(relMeta.h2).padStart(2,'0')}h` : '');
-  const cols = ['Data do pagamento', 'ID', 'Valor', 'Status', 'Motivo', 'Estornado em'];
-  $('#rel-head').innerHTML = `<tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>`;
-  $('#rel-body').innerHTML = relatorio.slice(0, 100).map(t => `<tr>
-    <td>${esc(dataSP(quandoTx(t)))}</td>
-    <td class="mono">${esc(isManual(t) ? 'manual' : t.id)}</td>
-    <td class="num">${esc(brl(t.valor))}</td>
-    <td>${esc(statusInfo(t).l)}</td>
-    <td>${esc(MOTIVO[motivoTx(t)] || motivoTx(t) || '—')}</td>
-    <td>${esc(t.estornado_em ? dataSP(toSec(t.estornado_em)) : '—')}</td></tr>`).join('')
-    || `<tr><td colspan="6" class="empty">Nenhuma transação no período com esses filtros.</td></tr>`;
-  $('#rel-nota').textContent = relatorio.length > 100
-    ? `Mostrando as 100 primeiras de ${relatorio.length}. Os arquivos exportados trazem todas.`
-    : '';
-}
-
-function linhasExport() {
-  return relatorio.map(t => {
-    const q = quandoTx(t), p = q ? partesSP(q) : null;
-    return {
-      'Data e hora': dataSP(q),
-      'Data': p ? `${p.day}/${p.month}/${p.year}` : '',
-      'Hora': p ? `${p.hour}:${p.minute}` : '',
-      'ID do pagamento': isManual(t) ? String(t.id) : String(t.id),
-      'Valor (R$)': Number(t.valor) || 0,
-      'Status': statusInfo(t).l,
-      'Motivo': MOTIVO[motivoTx(t)] || motivoTx(t) || '',
-      'Origem': ORIGEM[t.origem] || t.origem || '',
-      'Atraso (min)': Number(t.minutos_atraso) > 0 ? Number(t.minutos_atraso) : 0,
-      'Processado em': dataSP(toSec(t.processado_em)),
-      'Estornado em': t.estornado_em ? dataSP(toSec(t.estornado_em)) : '',
-      'Valor estornado (R$)': Number(t.valor_estornado) || 0,
-      'Autorizado por': t.autorizado_por || t.recusado_por || '',
-      'Tentativas': Number(t.tentativas) || 0,
-      'ID do estorno (MP)': t.refund_id || '',
-    };
-  });
-}
-
-function nomeArquivo(ext) {
-  const a = partesSP(relMeta.ini), b = partesSP(relMeta.fim);
-  return `janaina_${a.year}-${a.month}-${a.day}_a_${b.year}-${b.month}-${b.day}.${ext}`;
-}
-function baixar(blob, nome) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = nome;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-}
-const scripts = {};
-function carregarScript(src) {
-  if (!scripts[src]) scripts[src] = new Promise((ok, err) => {
-    const s = document.createElement('script');
-    s.src = src; s.onload = ok;
-    s.onerror = () => { delete scripts[src]; err(new Error('falha ao carregar biblioteca')); };
-    document.head.appendChild(s);
-  });
-  return scripts[src];
-}
-
-async function exportarExcel() {
-  const fbEl = $('#fb-rel');
-  if (!relatorio.length) return fb(fbEl, 'error', 'Gere um relatório antes de exportar.');
-  fb(fbEl, 'pending', 'Montando a planilha…');
-  try {
-    await carregarScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');
-    const dados = linhasExport();
-    const wb = XLSX.utils.book_new();
-    const ws = XLSX.utils.json_to_sheet(dados);
-    ws['!cols'] = Object.keys(dados[0] || {}).map(k => ({ wch: Math.max(12, k.length + 2) }));
-    XLSX.utils.book_append_sheet(wb, ws, 'PIX');
-    const bruto = relatorio.filter(t => !isManual(t)).reduce((a, t) => a + valorTx(t), 0);
-    const estV = relatorio.filter(t => t.status === 'estornado').reduce((a, t) => a + (Number(t.valor_estornado || t.valor) || 0), 0);
-    const resumo = [
-      { Indicador: 'Período', Valor: `${dataSP(relMeta.ini)} a ${dataSP(relMeta.fim)}` },
-      { Indicador: 'Transações', Valor: relatorio.length },
-      { Indicador: 'Total bruto (R$)', Valor: bruto },
-      { Indicador: 'Estornado (R$)', Valor: estV },
-      { Indicador: 'Líquido (R$)', Valor: bruto - estV },
-    ];
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(resumo), 'Resumo');
-    XLSX.writeFile(wb, nomeArquivo('xlsx'));
-    fb(fbEl, 'ok', 'Planilha baixada ✅');
-  } catch (err) { fb(fbEl, 'error', 'Não foi possível gerar o Excel. Verifique a internet.'); }
-}
-
-async function exportarPDF() {
-  const fbEl = $('#fb-rel');
-  if (!relatorio.length) return fb(fbEl, 'error', 'Gere um relatório antes de exportar.');
-  fb(fbEl, 'pending', 'Montando o PDF…');
-  try {
-    await carregarScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');
-    await carregarScript('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js');
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({ orientation: 'landscape' });
-    const bruto = relatorio.filter(t => !isManual(t)).reduce((a, t) => a + valorTx(t), 0);
-    const estV = relatorio.filter(t => t.status === 'estornado').reduce((a, t) => a + (Number(t.valor_estornado || t.valor) || 0), 0);
-    doc.setFontSize(16); doc.text('Vision Agua - Relatorio de PIX', 14, 16);
-    doc.setFontSize(10); doc.setTextColor(90);
-    doc.text(`Periodo: ${dataSP(relMeta.ini)} a ${dataSP(relMeta.fim)}`, 14, 23);
-    doc.text(`Transacoes: ${relatorio.length}  |  Bruto: ${brl(bruto)}  |  Estornado: ${brl(estV)}  |  Liquido: ${brl(bruto - estV)}`, 14, 29);
-    doc.text(`Gerado em ${dataSP(agoraSec())}`, 14, 35);
-    doc.autoTable({
-      startY: 40,
-      head: [['Data e hora', 'ID', 'Valor', 'Status', 'Motivo', 'Estornado em', 'Autorizado por']],
-      body: relatorio.map(t => [dataSP(quandoTx(t)), isManual(t) ? 'manual' : String(t.id), brl(t.valor),
-        statusInfo(t).l, MOTIVO[motivoTx(t)] || '', t.estornado_em ? dataSP(toSec(t.estornado_em)) : '', t.autorizado_por || t.recusado_por || '']),
-      styles: { fontSize: 8, cellPadding: 2 },
-      headStyles: { fillColor: [0, 158, 227] },
-      alternateRowStyles: { fillColor: [244, 248, 251] },
-    });
-    doc.save(nomeArquivo('pdf'));
-    fb(fbEl, 'ok', 'PDF baixado ✅');
-  } catch (err) { fb(fbEl, 'error', 'Não foi possível gerar o PDF. Verifique a internet.'); }
-}
-
-function exportarCSV() {
-  const fbEl = $('#fb-rel');
-  if (!relatorio.length) return fb(fbEl, 'error', 'Gere um relatório antes de exportar.');
-  const cab = ['data_hora','data','ano','mes','dia','hora','dia_semana','id_pagamento','valor','status','status_descricao',
-               'motivo','motivo_descricao','origem','processado_em','estornado_em','valor_estornado','valor_liquido',
-               'autorizado_por','minutos_atraso','tentativas','id_estorno_mp'];
-  const semana = ['domingo','segunda','terca','quarta','quinta','sexta','sabado'];
-  const linhas = relatorio.map(t => {
-    const q = quandoTx(t), p = q ? partesSP(q) : null;
-    const v = Number(t.valor) || 0, ve = Number(t.valor_estornado) || (t.status === 'estornado' ? v : 0);
-    return [
-      isoSP(q), p ? `${p.year}-${p.month}-${p.day}` : '', p ? p.year : '', p ? p.month : '', p ? p.day : '', p ? p.hour : '',
-      q ? semana[new Date(q * 1000).getDay()] : '',
-      isManual(t) ? String(t.id) : String(t.id), v.toFixed(2),
-      t.status || '', statusInfo(t).l, motivoTx(t) || '', MOTIVO[motivoTx(t)] || '', t.origem || '',
-      isoSP(toSec(t.processado_em)), isoSP(toSec(t.estornado_em)), ve.toFixed(2),
-      (t.status === 'liberado' ? v : 0).toFixed(2),
-      t.autorizado_por || t.recusado_por || '', Number(t.minutos_atraso) > 0 ? t.minutos_atraso : 0,
-      Number(t.tentativas) || 0, t.refund_id || ''
-    ];
-  });
-  const escCsv = c => { const s = String(c ?? ''); return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-  const csv = '\uFEFF' + [cab, ...linhas].map(l => l.map(escCsv).join(',')).join('\r\n');
-  baixar(new Blob([csv], { type: 'text/csv;charset=utf-8' }), nomeArquivo('csv'));
-  fb(fbEl, 'ok', 'CSV baixado ✅ — no Power BI use Obter dados → Texto/CSV (separador vírgula, UTF-8).');
-}
-
-const PAGES = { geral:'Visão Geral', bomba:'Controle da Bomba', transacoes:'Transações', estornos:'Estornos',
-  relatorios:'Relatórios', conexao:'Conexão', logsesp:'Logs ESP', logsapi:'Logs API', config:'Configurações', ota:'Atualização OTA' };
-
-function go(page) {
-  if (!PAGES[page]) page = 'geral';
-  $$('.page').forEach(p => { p.hidden = p.id !== 'p-' + page; });
-  $$('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.page === page));
-  $('#page-title').textContent = PAGES[page];
-  document.title = `${PAGES[page]} · Janaína`;
-  if (location.hash.slice(1) !== page) history.replaceState(null, '', '#' + page);
-  const nasAbas = ['geral', 'transacoes', 'estornos', 'relatorios'];
-  $$('.tab[data-page]').forEach(t => t.classList.toggle('active', t.dataset.page === page));
-  $('#tab-mais').classList.toggle('active', !nasAbas.includes(page));
-  fecharMenu(); fecharNotif(); fecharSheet();
-  window.scrollTo(0, 0);
-}
-function abrirSheet() {
-  $('#sheet-email').textContent = auth.currentUser?.email || '';
-  $('#sheet-ini').textContent = (auth.currentUser?.email || '?')[0];
-  $('#sheet').hidden = false;
-  document.body.classList.add('sheet-open');
-}
-function fecharSheet() { $('#sheet').hidden = true; document.body.classList.remove('sheet-open'); }
-function abrirMenu(){ document.body.classList.add('menu-open'); $('#menu-btn').setAttribute('aria-expanded','true'); }
-function fecharMenu(){ document.body.classList.remove('menu-open'); $('#menu-btn').setAttribute('aria-expanded','false'); }
-function fecharNotif(){
-  if ($('#np').hidden) return;
-  $('#np').hidden = true;
-  lsSet('va_lidas', String(agoraSec()));
-  renderNotificacoes();
-}
-function renderTudo() {
-  renderStatus(); renderConfig(); renderRegras(); renderSeguranca(); renderTxTudo(); renderLogsEsp(); renderLogsApi(); renderConexao(); renderOta();
-}
-function tick() {
-  if ($('#app').hidden) return;
-  renderStatus();
+function renderNotificacoes() {
   const e = estadoEsp();
   if (e.carregado) {
-    if (espOnlineAnterior !== null && e.on !== espOnlineAnterior) {
-      notifSessao.push({ id: 'live' + Date.now(), ts: agoraSec(), ic: e.on ? '✅' : '📡',
-        t: e.on ? 'Máquina voltou a ficar online' : 'Máquina ficou offline agora',
-        s: e.on ? 'Sinal recebido novamente' : `Sem sinal ${relTime(e.hb)}`, go: 'conexao' });
-      renderNotificacoes();
+    if (espOnlineAnterior === true && !e.on) {
+      notifSessao.unshift({ ic: '📴', t: 'Máquina offline', s: 'Ela estava online e parou de responder.' });
     }
     espOnlineAnterior = e.on;
   }
-}
-
-$('#menu-btn').addEventListener('click', abrirMenu);
-$('#close-btn').addEventListener('click', fecharMenu);
-$('#overlay').addEventListener('click', fecharMenu);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { fecharMenu(); fecharNotif(); fecharSheet(); } });
-$$('.nav-item').forEach(b => b.addEventListener('click', () => go(b.dataset.page)));
-$$('.tab[data-page]').forEach(b => b.addEventListener('click', () => go(b.dataset.page)));
-$$('.sheet-item[data-page]').forEach(b => b.addEventListener('click', () => go(b.dataset.page)));
-$('#tab-mais').addEventListener('click', () => { $('#sheet').hidden ? abrirSheet() : fecharSheet(); });
-$$('[data-fechar-sheet]').forEach(b => b.addEventListener('click', fecharSheet));
-$('#sheet-sair').addEventListener('click', async () => {
-  fecharSheet();
-  if (await confirmar('Sair do painel?', 'Você precisará entrar de novo para acessar.', 'Sair')) auth.signOut();
-});
-window.addEventListener('hashchange', () => go(location.hash.slice(1)));
-document.addEventListener('click', e => {
-  const ir = e.target.closest('[data-go]');
-  if (ir) { go(ir.dataset.go); return; }
-  const acao = e.target.closest('[data-acao]');
-  if (acao) { e.stopPropagation(); acaoTx(acao.dataset.acao, acao.dataset.id); return; }
-  const tx = e.target.closest('.tx');
-  if (tx) { tx.classList.toggle('open'); return; }
-  const log = e.target.closest('.log');
-  if (log) { log.classList.toggle('open'); return; }
-  if (!e.target.closest('#np') && !e.target.closest('#bell')) fecharNotif();
-});
-
-$('#bell').addEventListener('click', () => {
-  const np = $('#np');
-  if (np.hidden) { np.hidden = false; renderNotificacoes(); } else fecharNotif();
-});
-$('#np-ler').addEventListener('click', () => { lsSet('va_lidas', String(agoraSec())); renderNotificacoes(); });
-$('#np-alertas').addEventListener('click', async () => {
-  if (!('Notification' in window)) return;
-  const p = await Notification.requestPermission();
-  if (p === 'granted') toast('Alertas ativados neste navegador.', 'success');
-  renderNotificacoes();
-});
-
-$('#btn-olho').addEventListener('click', () => {
-  ocultar = !ocultar;
-  lsSet('va_ocultar', ocultar ? '1' : '0');
-  renderDinheiro(); renderResumoGeral(); renderTx();
-});
-
-$('#ver-senha').addEventListener('click', () => {
-  const i = $('#senha'), mostrar = i.type === 'password';
-  i.type = mostrar ? 'text' : 'password';
-  $('#ver-senha').textContent = mostrar ? 'Ocultar' : 'Mostrar';
-});
-function msgLogin(err) {
-  switch (err.code) {
-    case 'auth/invalid-email': return 'E-mail inválido.';
-    case 'auth/user-disabled': return 'Este usuário foi desativado.';
-    case 'auth/too-many-requests': return 'Muitas tentativas. Aguarde alguns minutos e tente de novo.';
-    case 'auth/network-request-failed': return 'Sem conexão com a internet.';
-    case 'auth/user-not-found': case 'auth/wrong-password':
-    case 'auth/invalid-credential': case 'auth/invalid-login-credentials': return 'E-mail ou senha incorretos.';
-    default: return 'Não foi possível entrar. Tente novamente.';
+  for (const t of S.tx) {
+    if (!precisaDecisao(t)) continue;
+    const k = 'tx:' + t.id;
+    if (jaNotificadas.has(k)) continue;
+    jaNotificadas.add(k);
+    notifSessao.unshift({ ic: '⚠️', t: 'PIX aguardando decisão', s: `${t.id} · ${brl(t.valor)}` });
   }
+  const pend = S.tx.filter(precisaDecisao).length;
+  const bc = $('#bell-count');
+  bc.hidden = pend === 0;
+  bc.textContent = pend > 9 ? '9+' : pend;
+  $('#np-info').textContent = notifSessao.length ? `${notifSessao.length} evento(s) nesta sessão` : '';
+  $('#np-list').innerHTML = notifSessao.length ? notifSessao.map(n => `
+    <li class="np-item"><span class="np-ic">${n.ic}</span><div style="flex:1;min-width:0">
+      <div class="np-t">${esc(n.t)}</div><div class="np-s">${esc(n.s)}</div></div></li>`).join('')
+    : `<li class="empty">Nada por aqui.</li>`;
 }
-$('#login-form').addEventListener('submit', async e => {
+
+function preencherHoras() {
+  const h1 = $('#rel-h1'), h2 = $('#rel-h2');
+  if (!h1 || !h2 || h1.options.length) return;
+  for (let h = 0; h < 24; h++) {
+    const v = String(h).padStart(2, '0');
+    h1.insertAdjacentHTML('beforeend', `<option value="${h}">${v}:00</option>`);
+    h2.insertAdjacentHTML('beforeend', `<option value="${h}">${v}:59</option>`);
+  }
+  h1.value = '0'; h2.value = '23';
+}
+
+function periodoRel() {
+  const p = $('#rel-periodo').value;
+  if (p === 'custom') {
+    const de = $('#rel-de').value ? Math.floor(new Date($('#rel-de').value).getTime() / 1000) : null;
+    const ate = $('#rel-ate').value ? Math.floor(new Date($('#rel-ate').value).getTime() / 1000) : null;
+    return { de, ate };
+  }
+  const hoje = new Date();
+  if (p === 'hoje') return { de: Math.floor(new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()).getTime() / 1000), ate: agoraSec() };
+  if (p === 'ontem') { const a = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - 1); return { de: Math.floor(a.getTime() / 1000), ate: Math.floor(a.getTime() / 1000) + 86400 }; }
+  if (/^\d+$/.test(p)) return { de: agoraSec() - Number(p) * 86400, ate: agoraSec() };
+  if (p === 'mes') return { de: Math.floor(new Date(hoje.getFullYear(), hoje.getMonth(), 1).getTime() / 1000), ate: agoraSec() };
+  if (p === 'mespassado') { const ini = new Date(hoje.getFullYear(), hoje.getMonth() - 1, 1); const fim = new Date(hoje.getFullYear(), hoje.getMonth(), 1); return { de: Math.floor(ini.getTime() / 1000), ate: Math.floor(fim.getTime() / 1000) }; }
+  if (p === 'ano') return { de: Math.floor(new Date(hoje.getFullYear(), 0, 1).getTime() / 1000), ate: agoraSec() };
+  if (p === 'anopassado') return { de: Math.floor(new Date(hoje.getFullYear() - 1, 0, 1).getTime() / 1000), ate: Math.floor(new Date(hoje.getFullYear(), 0, 1).getTime() / 1000) };
+  return { de: null, ate: null };
+}
+
+function gerarRelatorio() {
+  const { de, ate } = periodoRel();
+  const sel = F.rel;
+  let arr = S.tx.slice();
+  if (de != null && ate != null) arr = arr.filter(t => { const q = quandoTx(t); return q >= de && q < ate; });
+  if (sel.size) {
+    arr = arr.filter(t => {
+      if (sel.has('aprovado') && t.status === 'liberado') return true;
+      if (sel.has('estornado') && t.status === 'estornado') return true;
+      if (sel.has('decisao') && precisaDecisao(t)) return true;
+      if (sel.has('andamento') && (t.status === 'estorno_pendente' || t.status === 'estorno_falhou')) return true;
+      if (sel.has('recusado') && t.status === 'estorno_recusado') return true;
+      return false;
+    });
+  }
+  if (!$('#rel-manual').checked) arr = arr.filter(t => !isManual(t));
+  relatorio = arr;
+  relMeta = { de, ate };
+  const liberadas = arr.filter(t => t.status === 'liberado');
+  const pixTot = liberadas.filter(t => !isManual(t)).reduce((a, t) => a + valorTx(t), 0);
+  const manualTot = liberadas.filter(isManual).reduce((a, t) => a + valorTx(t), 0);
+  const tot = pixTot + manualTot;
+  const est = arr.filter(t => t.status === 'estornado').reduce((a, t) => a + Number(t.valor_estornado || t.valor || 0), 0);
+  $('#r-qtd').textContent = arr.length;
+  $('#r-bruto').textContent = `${brl(tot)} · Pix ${brl(pixTot)} · Manual ${brl(manualTot)}`;
+  $('#r-est').textContent = brl(est);
+  $('#r-est-n').textContent = `${arr.filter(t => t.status === 'estornado').length} transações`;
+  $('#r-liq').textContent = brl(tot - est);
+  $('#rel-periodo-txt').textContent = de != null ? `${fmtData(de)} → ${fmtData(ate)}` : 'Todo o período carregado';
+  $('#rel-head').innerHTML = `<tr><th>Quando</th><th>ID</th><th>Status</th><th>Motivo</th><th>Início</th><th>Fim</th><th>Duração</th><th class="num">Valor</th></tr>`;
+  $('#rel-body').innerHTML = arr.map(t => `<tr>
+    <td>${fmtCurta(quandoTx(t))}</td>
+    <td>${esc(t.id)}</td>
+    <td>${esc(statusInfo(t).l)}</td>
+    <td>${esc(MOTIVO[motivoTx(t)] || motivoTx(t) || '—')}</td>
+    <td>${isManual(t) ? fmtData(t.bomba_inicio) : '—'}</td><td>${isManual(t) ? fmtData(t.bomba_fim) : '—'}</td><td>${isManual(t) && t.duracao_segundos != null ? `${Number(t.duracao_segundos)} s` : '—'}</td>
+    <td class="num">${brl(valorTx(t))}</td></tr>`).join('');
+  $('#rel-nota').textContent = arr.length ? '' : 'Nenhum registro no período selecionado.';
+  $('#rel-res').hidden = false;
+}
+
+function baixar(nome, tipo, conteudo) {
+  const blob = new Blob([conteudo], { type: tipo });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = nome;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function relCSV() {
+  const linhas = [['Quando', 'ID', 'Status', 'Origem', 'Motivo', 'Valor', 'Início da bomba', 'Fim da bomba', 'Duração (s)', 'Garrafões']];
+  for (const t of relatorio) linhas.push([fmtData(quandoTx(t)), t.id, statusInfo(t).l, ORIGEM[t.origem] || t.origem || '', MOTIVO[motivoTx(t)] || motivoTx(t) || '', valorTx(t), fmtData(t.bomba_inicio), fmtData(t.bomba_fim), t.duracao_segundos ?? '', t.garrafoes || 1]);
+  return linhas.map(l => l.map(c => `"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n');
+}
+
+function salvarTempo() {
+  const v = Math.max(5, Math.min(300, Number($('#cfg-tempo').value) || 30));
+  $('#cfg-tempo').value = v;
+  $('#cfg-tempo-range').value = v;
+  db.ref('/config').update({ tempo_bomba_seg: v })
+    .then(() => { fb($('#fb-tempo'), 'ok', 'Salvo.'); esperaTempo = null; })
+    .catch(err => fb($('#fb-tempo'), 'error', msgErro(err)));
+}
+
+$('#form-valor').addEventListener('submit', async e => {
   e.preventDefault();
-  const email = $('#email').value.trim(), senha = $('#senha').value;
-  const erro = $('#login-erro'), btn = $('#login-btn');
-  erro.hidden = true;
-  if (!email || !senha) { erro.textContent = 'Preencha e-mail e senha.'; erro.hidden = false; return; }
-  btn.disabled = true; btn.textContent = 'Entrando…';
+  const v = Number(String($('#cfg-valor').value).replace(',', '.'));
+  if (!v || v <= 0) { fb($('#fb-valor'), 'error', 'Digite um valor maior que zero.'); return; }
   try {
-    const P = firebase.auth.Auth.Persistence;
-    await auth.setPersistence($('#lembrar').checked ? P.LOCAL : P.SESSION);
-    await auth.signInWithEmailAndPassword(email, senha);
-    $('#senha').value = '';
-  } catch (err) { erro.textContent = msgLogin(err); erro.hidden = false; }
-  finally { btn.disabled = false; btn.textContent = 'Entrar'; }
+    await db.ref('/config').update({ valor: v });
+    fb($('#fb-valor'), 'ok', 'Salvo.');
+    $('#cfg-valor').value = '';
+    setTimeout(() => fb($('#fb-valor'), '', ''), 4000);
+  } catch (err) { fb($('#fb-valor'), 'error', msgErro(err)); }
 });
-$('#logout').addEventListener('click', async () => {
-  if (await confirmar('Sair do painel?', 'Você precisará entrar de novo para acessar.', 'Sair')) auth.signOut();
+$('#cfg-tempo').addEventListener('input', () => { esperaTempo = 'input'; $('#cfg-tempo-range').value = $('#cfg-tempo').value; });
+$('#cfg-tempo-range').addEventListener('input', () => { esperaTempo = 'input'; $('#cfg-tempo').value = $('#cfg-tempo-range').value; });
+$('#form-tempo').addEventListener('submit', e => { e.preventDefault(); salvarTempo(); });
+$$('#tempo-presets .chip').forEach(ch => ch.addEventListener('click', () => { $('#cfg-tempo').value = ch.dataset.v; salvarTempo(); }));
+$('#cfg-ligado').addEventListener('change', async e => {
+  $('#cfg-ligado').dataset.busy = '1';
+  try { await db.ref('/config').update({ ligado: e.target.checked }); fb($('#fb-ligado'), 'ok', 'Salvo.'); }
+  catch (err) { fb($('#fb-ligado'), 'error', msgErro(err)); e.target.checked = !e.target.checked; }
+  finally { delete $('#cfg-ligado').dataset.busy; }
+});
+
+$('#form-regras').addEventListener('submit', async e => {
+  e.preventDefault();
+  const lib = Math.max(30, Math.min(900, Number($('#r-liberar').value) || 120));
+  const jan = Math.max(1, Math.min(240, Number($('#r-janela').value) || 10));
+  try {
+    await db.ref('/config').update({
+      liberar_ate_seg: lib, janela_estorno_min: jan,
+      liberar_apos_voltar: $('#r-liberar-voltar').checked,
+      estorno_auto_valor_incorreto: $('#r-auto-valor').checked,
+      estorno_auto_sistema_pausado: $('#r-auto-pausado').checked,
+    });
+    fb($('#fb-regras'), 'ok', 'Regras salvas.');
+  } catch (err) { fb($('#fb-regras'), 'error', msgErro(err)); }
+});
+$('#form-seguranca').addEventListener('submit', async e => {
+  e.preventDefault();
+  try {
+    await db.ref('/config').update({
+      max_estornos_hora: Math.max(1, Math.min(100, Number($('#s-hora').value) || 3)),
+      max_estornos_dia: Math.max(1, Math.min(500, Number($('#s-dia').value) || 10)),
+      pausa_apos_entrega_seg: Math.max(0, Math.min(600, Number($('#s-pausa').value) || 90)),
+      percentual_max_estorno: Math.max(5, Math.min(100, Number($('#s-percent').value) || 20)),
+    });
+    fb($('#fb-seguranca'), 'ok', 'Segurança salva.');
+  } catch (err) { fb($('#fb-seguranca'), 'error', msgErro(err)); }
+});
+$('#s-simulacao').addEventListener('change', async e => {
+  $('#s-simulacao').dataset.busy = '1';
+  try { await db.ref('/config').update({ modo_simulacao: e.target.checked }); }
+  catch (err) { fb($('#fb-seguranca'), 'error', msgErro(err)); }
+  finally { delete $('#s-simulacao').dataset.busy; }
+});
+
+document.addEventListener('click', async e => {
+  const btn = e.target.closest('[data-acao]');
+  if (!btn) return;
+  const id = btn.dataset.id, acao = btn.dataset.acao;
+  try {
+    if (acao === 'autorizar') {
+      if (!await pedirSenha('Autorizar estorno?', `Devolver ${brl(S.tx.find(t=>t.id===id)?.valor)} ao cliente?`, 'Autorizar')) return;
+      await db.ref('/fila_estornos/' + id).set({ motivo: 'autorizado_usuario', tentativas: 0, proxima_tentativa: 0 });
+      toast('Autorizado. A máquina vai estornar.', 'success');
+    }
+    if (acao === 'recusar') {
+      if (!await confirmar('Recusar estorno?', 'A transação ficará como recusada e a máquina não devolverá.', 'Recusar', true)) return;
+      await db.ref('/transacoes/' + id).update({ status: 'estorno_recusado', recusado_por: auth.currentUser?.email || '', recusado_em: agoraSec() });
+      toast('Recusado.', 'success');
+    }
+    if (acao === 'repetir') {
+      await db.ref('/fila_estornos/' + id).update({ proxima_tentativa: 0, tentativas: 0 });
+      toast('Vai tentar de novo.', 'success');
+    }
+  } catch (err) { toast(msgErro(err), 'error'); }
 });
 
 $('#btn-ligar').addEventListener('click', () => enviarComando(true));
 $('#btn-desligar').addEventListener('click', () => enviarComando(false));
 $('#cmd-cancel').addEventListener('click', cancelarComando);
 
+// ---------- NAVEGAÇÃO ----------
+function mostrar(pagina) {
+  $$('.page').forEach(p => p.hidden = p.id !== 'p-' + pagina);
+  $$('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === pagina));
+  $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.page === pagina));
+  $('#page-title').textContent = TITULOS[pagina] || 'Painel';
+  document.body.classList.remove('menu-open');
+  $('#sheet').hidden = true;
+  document.body.classList.remove('sheet-open');
+  window.scrollTo(0, 0);
+}
+$$('[data-page]').forEach(b => b.addEventListener('click', () => mostrar(b.dataset.page)));
+$$('[data-go]').forEach(b => b.addEventListener('click', () => mostrar(b.dataset.go)));
+$('#menu-btn').addEventListener('click', () => document.body.classList.add('menu-open'));
+$('#close-btn').addEventListener('click', () => document.body.classList.remove('menu-open'));
+$('#overlay').addEventListener('click', () => document.body.classList.remove('menu-open'));
+$('#tab-mais').addEventListener('click', () => { $('#sheet').hidden = false; document.body.classList.add('sheet-open'); });
+$('#sheet').addEventListener('click', e => { if (e.target.dataset.fecharSheet !== undefined || e.target.classList.contains('sheet-bg')) { $('#sheet').hidden = true; document.body.classList.remove('sheet-open'); } });
+
 $('#tx-busca').addEventListener('input', e => { F.busca = e.target.value; renderTx(); });
 $('#tx-status').addEventListener('change', e => { F.status = e.target.value; renderTx(); });
 $('#tx-motivo').addEventListener('change', e => { F.motivo = e.target.value; renderTx(); });
-
-$$('.chips[data-filter]').forEach(g => g.addEventListener('click', e => {
-  const c = e.target.closest('.chip'); if (!c) return;
-  $$('.chip', g).forEach(x => x.classList.toggle('active', x === c));
-  F[g.dataset.filter] = c.dataset.v;
-  if (g.dataset.filter === 'esp') renderLogsEsp();
-  else if (g.dataset.filter === 'api') renderLogsApi();
-  else renderEstornos();
+$$('[data-filter]').forEach(g => {
+  g.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
+    g.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+    ch.classList.add('active');
+    F[g.dataset.filter] = ch.dataset.v;
+    renderEstornos(); renderLogsEsp(); renderLogsApi();
+  }));
+});
+$$('#rel-status .chip').forEach(ch => ch.addEventListener('click', () => {
+  ch.classList.toggle('active');
+  const set = new Set(F.rel);
+  ch.classList.contains('active') ? set.add(ch.dataset.v) : set.delete(ch.dataset.v);
+  F.rel = set;
 }));
-
-const rLib = $('#r-liberar'), rLibR = $('#r-liberar-range'), rJan = $('#r-janela'), rJanR = $('#r-janela-range');
-[rLib, rLibR, rJan, rJanR, $('#r-auto-valor'), $('#r-auto-pausado'), $('#r-liberar-voltar')].forEach(el => {
-  el.addEventListener('input', () => { el.dataset.dirty = '1'; textoRegras(); });
-  el.addEventListener('change', () => { el.dataset.dirty = '1'; textoRegras(); });
+$('#btn-gerar').addEventListener('click', gerarRelatorio);
+$('#exp-csv').addEventListener('click', () => baixar('relatorio.csv', 'text/csv', relCSV()));
+$('#exp-pdf').addEventListener('click', () => {
+  const w = window.open('', '_blank');
+  w.document.write(`<h2>Relatório</h2><pre style="font-size:12px">${relCSV()}</pre>`);
+  w.document.close(); w.focus(); w.print();
 });
-rLibR.addEventListener('input', () => { rLib.value = rLibR.value; rLib.dataset.dirty = '1'; textoRegras(); });
-rLib.addEventListener('input', () => { rLibR.value = Math.min(600, Number(rLib.value) || 30); textoRegras(); });
-rJanR.addEventListener('input', () => { rJan.value = rJanR.value; rJan.dataset.dirty = '1'; textoRegras(); });
-rJan.addEventListener('input', () => { rJanR.value = Math.min(120, Number(rJan.value) || 1); textoRegras(); });
+$('#exp-xlsx').addEventListener('click', () => baixar('relatorio.xls', 'application/vnd.ms-excel', `<table>${relCSV().split('\n').map(l=>'<tr>'+l.split(';').map(c=>`<td>${c.replace(/^"|"$/g,'')}</td>`).join('')+'</tr>').join('')}</table>`));
 
-$('#form-regras').addEventListener('submit', async e => {
-  e.preventDefault();
-  const fbEl = $('#fb-regras');
-  const liberar = Math.round(Number(rLib.value)), janela = Math.round(Number(rJan.value));
-  if (!isFinite(liberar) || liberar < 30 || liberar > 900) return fb(fbEl, 'error', 'O tempo para liberar precisa ficar entre 30 e 900 segundos.');
-  if (!isFinite(janela) || janela < 1 || janela > 240) return fb(fbEl, 'error', 'A janela de estorno precisa ficar entre 1 e 240 minutos.');
-  const av = $('#r-auto-valor').checked, ap = $('#r-auto-pausado').checked;
-  if (!await confirmar('Salvar regras de estorno?',
-    `Libera a água em até ${liberar}s com a máquina atendendo. PIX com a máquina fora do ar: ${$('#r-liberar-voltar').checked ? 'pode liberar água' : 'nunca libera, só estorna'}. Estorno automático até ${janela} min. Valor diferente: ${av ? 'estorna' : 'aguarda decisão'}. Sistema pausado: ${ap ? 'estorna' : 'aguarda decisão'}.`, 'Salvar')) return;
-  const ok = await salvarConfig({
-    liberar_ate_seg: liberar, janela_estorno_min: janela,
-    estorno_auto_valor_incorreto: av, estorno_auto_sistema_pausado: ap,
-    liberar_apos_voltar: $('#r-liberar-voltar').checked
-  }, fbEl, c => `libera até ${c.liberar_ate_seg}s · janela de ${c.janela_estorno_min} min`);
-  if (!ok) return;
-  [rLib, rLibR, rJan, rJanR, $('#r-auto-valor'), $('#r-auto-pausado'), $('#r-liberar-voltar')].forEach(el => delete el.dataset.dirty);
-  renderRegras();
-  if (esperaRegras) clearTimeout(esperaRegras.timer);
-  esperaRegras = { janela, liberar, fbEl, timer: setTimeout(() => {
-    if (esperaRegras) { fb(fbEl, 'info', 'Salvo. A máquina aplica assim que estiver online.'); esperaRegras = null; }
-  }, 20000) };
-  checarAplicado();
+$('#bell').addEventListener('click', () => { $('#np').hidden = !$('#np').hidden; });
+$('#np-ler').addEventListener('click', () => { notifSessao = []; renderNotificacoes(); });
+$('#np-alertas').addEventListener('click', () => toast('Notificações no navegador ainda não implementadas.'));
+document.addEventListener('click', e => {
+  if (!e.target.closest('#np') && !e.target.closest('#bell')) $('#np').hidden = true;
 });
 
-const camposSeg = [$('#s-hora'), $('#s-dia'), $('#s-pausa'), $('#s-percent')];
-camposSeg.forEach(el => el.addEventListener('input', () => { el.dataset.dirty = '1'; textoSeguranca(); }));
-
-$('#s-simulacao').addEventListener('change', async e => {
-  const sw = e.target, novo = sw.checked;
-  const texto = novo
-    ? 'A máquina para de devolver dinheiro sozinha e passa só a anotar o que faria. Você confere na lista de simulação.'
-    : 'A máquina volta a devolver dinheiro sozinha, dentro das regras e dos limites configurados.';
-  if (!await confirmar(novo ? 'Ligar o modo simulação?' : 'Desligar o modo simulação?', texto, novo ? 'Ligar' : 'Desligar', !novo)) {
-    sw.checked = !novo; return;
-  }
-  sw.dataset.busy = '1'; sw.disabled = true;
-  const ok = await salvarConfig({ modo_simulacao: novo }, $('#fb-seguranca'), c => c.modo_simulacao ? 'simulação ligada' : 'simulação desligada');
-  if (!ok) sw.checked = !novo;
-  delete sw.dataset.busy; sw.disabled = false;
-  renderSeguranca();
-});
-
-$('#form-seguranca').addEventListener('submit', async e => {
-  e.preventDefault();
-  const fbEl = $('#fb-seguranca');
-  const hora = Math.round(Number($('#s-hora').value)), dia = Math.round(Number($('#s-dia').value));
-  const pausa = Math.round(Number($('#s-pausa').value)), pct = Math.round(Number($('#s-percent').value));
-  if (!isFinite(hora) || hora < 1 || hora > 100) return fb(fbEl, 'error', 'O limite por hora precisa ficar entre 1 e 100.');
-  if (!isFinite(dia) || dia < 1 || dia > 500) return fb(fbEl, 'error', 'O limite por dia precisa ficar entre 1 e 500.');
-  if (!isFinite(pausa) || pausa < 0 || pausa > 600) return fb(fbEl, 'error', 'A pausa precisa ficar entre 0 e 600 segundos.');
-  if (!isFinite(pct) || pct < 5 || pct > 100) return fb(fbEl, 'error', 'A porcentagem precisa ficar entre 5 e 100.');
-  const ok = await salvarConfig({
-    max_estornos_hora: hora, max_estornos_dia: dia,
-    pausa_apos_entrega_seg: pausa, percentual_max_estorno: pct
-  }, fbEl, c => `${c.max_estornos_hora}/hora · ${c.max_estornos_dia}/dia · ${c.percentual_max_estorno}%`);
-  if (ok) { camposSeg.forEach(el => delete el.dataset.dirty); renderSeguranca(); }
+$('#btn-olho').addEventListener('click', () => {
+  ocultar = !ocultar; lsSet('va_ocultar', ocultar ? '1' : '0');
+  renderDinheiro(); renderResumoGeral();
 });
 
 $('#btn-freio').addEventListener('click', async () => {
-  if (!await pedirSenha('Reativar o estorno automático',
-    'Os contadores de hoje voltam para zero e a máquina volta a devolver sozinha, dentro das regras. Digite sua senha para confirmar.', 'Reativar')) return;
-  try {
-    await db.ref('/comandos').update({ reativar_freio: true, reativar_freio_por: auth.currentUser?.email || '' });
-    toast('Freio liberado. A máquina volta ao automático em instantes.', 'success');
-  } catch (err) { toast('Não foi possível liberar. ' + msgErro(err), 'error'); }
+  if (!await confirmar('Reativar estornos automáticos?', 'O freio será solto e a máquina voltará a estornar sozinha.', 'Reativar')) return;
+  try { await db.ref('/comandos').update({ reativar_freio: true, reativar_freio_por: auth.currentUser?.email || '' }); toast('Pedido enviado.', 'success'); }
+  catch (err) { toast(msgErro(err), 'error'); }
 });
-
-const inValor = $('#cfg-valor'), inTempo = $('#cfg-tempo'), inRange = $('#cfg-tempo-range');
-[inValor, inTempo, inRange].forEach(el => el.addEventListener('input', () => { el.dataset.dirty = '1'; }));
-inRange.addEventListener('input', () => { inTempo.value = inRange.value; inTempo.dataset.dirty = '1'; });
-inTempo.addEventListener('input', () => { inRange.value = inTempo.value; inRange.dataset.dirty = '1'; });
-$('#tempo-presets').addEventListener('click', e => {
-  const c = e.target.closest('.chip'); if (!c) return;
-  inTempo.value = inRange.value = c.dataset.v;
-  inTempo.dataset.dirty = inRange.dataset.dirty = '1';
-});
-
-$('#cfg-ligado').addEventListener('change', async e => {
-  const sw = e.target, novo = sw.checked;
-  const autoPausado = S.config.estorno_auto_sistema_pausado !== false;
-  if (!novo && !await confirmar('Pausar o sistema?',
-    autoPausado ? 'Enquanto pausado, a água não sai e todo PIX recebido é estornado automaticamente.'
-                : 'Enquanto pausado, a água não sai e os PIX ficam aguardando a sua decisão.', 'Pausar', true)) {
-    sw.checked = true; return;
-  }
-  sw.dataset.busy = '1'; sw.disabled = true;
-  const ok = await salvarConfig({ ligado: novo }, $('#fb-ligado'), c => c.ligado === false ? 'Pausado' : 'Ativo');
-  if (!ok) sw.checked = !novo;
-  delete sw.dataset.busy; sw.disabled = false;
-  renderConfig();
-});
-
-$('#form-valor').addEventListener('submit', async e => {
-  e.preventDefault();
-  const fbEl = $('#fb-valor');
-  const n = Number(inValor.value.trim().replace(/\s|R\$/g, '').replace(',', '.'));
-  if (!isFinite(n) || n < 0.01) return fb(fbEl, 'error', 'Informe um valor a partir de R$ 0,01.');
-  if (n > 10000) return fb(fbEl, 'error', 'Valor muito alto. Confira o número digitado.');
-  const valor = Math.round(n * 100) / 100;
-  if (await salvarConfig({ valor }, fbEl, c => brl(c.valor))) { delete inValor.dataset.dirty; renderConfig(); }
-});
-
-$('#form-tempo').addEventListener('submit', async e => {
-  e.preventDefault();
-  const fbEl = $('#fb-tempo');
-  const n = Math.round(Number(inTempo.value));
-  if (!isFinite(n) || n < 5 || n > 300) return fb(fbEl, 'error', 'O tempo precisa estar entre 5 e 300 segundos.');
-  if (await salvarConfig({ tempo_bomba_seg: n }, fbEl, c => `${c.tempo_bomba_seg} s`)) {
-    delete inTempo.dataset.dirty; delete inRange.dataset.dirty; renderConfig();
-    if (esperaTempo) clearTimeout(esperaTempo.timer);
-    esperaTempo = { valor: n, fbEl, timer: setTimeout(() => {
-      if (esperaTempo) { fb(fbEl, 'info', `Salvo: ${n} s. A máquina aplica assim que estiver online.`); esperaTempo = null; }
-    }, 20000) };
-    checarAplicado();
-  }
-});
-
-for (let h = 0; h < 24; h++) {
-  $('#rel-h1').insertAdjacentHTML('beforeend', `<option value="${h}">${String(h).padStart(2,'0')}:00</option>`);
-  $('#rel-h2').insertAdjacentHTML('beforeend', `<option value="${h}"${h === 23 ? ' selected' : ''}>${String(h).padStart(2,'0')}:59</option>`);
-}
-$('#rel-periodo').addEventListener('change', aplicarPeriodo);
-[$('#rel-de'), $('#rel-ate')].forEach(el => el.addEventListener('change', () => { $('#rel-periodo').value = 'custom'; }));
-$('#rel-status').addEventListener('click', e => {
-  const c = e.target.closest('.chip'); if (!c) return;
-  const v = c.dataset.v;
-  if (v === 'todos') F.rel.clear();
-  else { F.rel.has(v) ? F.rel.delete(v) : F.rel.add(v); }
-  $$('.chip', $('#rel-status')).forEach(x => x.classList.toggle('active', x.dataset.v === 'todos' ? F.rel.size === 0 : F.rel.has(x.dataset.v)));
-});
-$('#btn-gerar').addEventListener('click', gerarRelatorio);
-$('#exp-pdf').addEventListener('click', exportarPDF);
-$('#exp-xlsx').addEventListener('click', exportarExcel);
-$('#exp-csv').addEventListener('click', exportarCSV);
-aplicarPeriodo();
 
 $('#form-ota').addEventListener('submit', async e => {
   e.preventDefault();
-  const url = $('#ota-url').value.trim(), fbEl = $('#fb-ota');
-  if (!/^https?:\/\/\S+$/i.test(url)) return fb(fbEl, 'error', 'Informe um link válido, começando com https://');
-  if (!/\.bin(\?.*)?$/i.test(url) &&
-      !await confirmar('O link não termina em .bin', 'Confira se é mesmo o arquivo de firmware. Enviar assim mesmo?', 'Enviar')) return;
-  const aviso = estadoEsp().on ? '' : ' A máquina está offline agora; a atualização começa quando ela voltar.';
-  if (!await confirmar('Atualizar o firmware?', 'A máquina vai baixar a nova versão e reiniciar. A bomba fica indisponível por alguns instantes.' + aviso, 'Atualizar agora')) return;
-  fb(fbEl, 'pending', 'Enviando…');
+  const url = $('#ota-url').value.trim();
+  if (!/^https?:\/\//.test(url)) { fb($('#fb-ota'), 'error', 'Cole um link http(s) válido.'); return; }
+  if (!await confirmar('Enviar atualização?', 'A máquina baixa, instala e reinicia. Mantenha-a ligada.', 'Enviar')) return;
   try {
-    await db.ref('/developer').update({ firmware_url: url, status: 'aguardando', atualizar: true });
-    fb(fbEl, 'ok', 'Enviado ✅ Aguardando a máquina iniciar o download.');
+    await db.ref('/developer').update({ firmware_url: url, atualizar: true, status: 'pedido_enviado' });
+    fb($('#fb-ota'), 'ok', 'Pedido enviado.');
     $('#ota-url').value = '';
-  } catch (err) { fb(fbEl, 'error', 'Não foi possível enviar. ' + msgErro(err)); }
+    setTimeout(() => fb($('#fb-ota'), '', ''), 2500);
+  } catch (err) { fb($('#fb-ota'), 'error', msgErro(err)); }
 });
 $('#ota-cancel').addEventListener('click', async () => {
-  try { await db.ref('/developer').update({ atualizar: false, status: 'cancelado' }); toast('Pedido de atualização cancelado.'); }
-  catch (err) { toast('Não foi possível cancelar. ' + msgErro(err), 'error'); }
+  try { await db.ref('/developer').update({ atualizar: false }); toast('Pedido cancelado.', 'success'); }
+  catch (err) { toast(msgErro(err), 'error'); }
 });
 
+$('#ver-senha').addEventListener('click', () => {
+  const inp = $('#senha');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  $('#ver-senha').textContent = inp.type === 'password' ? 'Mostrar' : 'Ocultar';
+});
+
+const ebankBootStartedAt = Date.now();
+let ebankBootReleased = false;
+function liberarAberturaEbank(){
+  if (ebankBootReleased) return;
+  ebankBootReleased = true;
+  const restante = Math.max(0, 2450 - (Date.now() - ebankBootStartedAt));
+  setTimeout(() => {
+    $('#boot').classList.add('boot-out');
+    setTimeout(() => { $('#boot').hidden = true; }, 520);
+  }, restante);
+}
+
 auth.onAuthStateChanged(user => {
-  $('#boot').hidden = true;
   if (user) {
     $('#login').hidden = true;
     $('#app').hidden = false;
-    $('#user-email').textContent = user.email || '';
-    $('#user-ini').textContent = (user.email || '?')[0];
-    sessaoInicio = agoraSec();
+    $('#user-email').textContent = user.email;
+    $('#sheet-email').textContent = user.email;
+    const ini = (user.email || '?')[0].toUpperCase();
+    $('#user-ini').textContent = ini;
+    $('#sheet-ini').textContent = ini;
     iniciarDados();
-    renderTudo();
-    go(location.hash.slice(1));
-    if (!tickTimer) tickTimer = setInterval(tick, 1000);
+    mostrar('geral');
   } else {
-    pararDados();
-    clearInterval(tickTimer); tickTimer = null;
     $('#app').hidden = true;
     $('#login').hidden = false;
-    fecharMenu(); $('#np').hidden = true;
+    pararDados();
   }
+  liberarAberturaEbank();
 });
+
+$('#login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('#email').value.trim();
+  const senha = $('#senha').value;
+  const btn = $('#login-btn'), erro = $('#login-erro');
+  btn.disabled = true; btn.textContent = 'Entrando…'; erro.hidden = true;
+  try {
+    const persist = $('#lembrar').checked
+      ? firebase.auth.Auth.Persistence.LOCAL
+      : firebase.auth.Auth.Persistence.SESSION;
+    await auth.setPersistence(persist);
+    await auth.signInWithEmailAndPassword(email, senha);
+  } catch (err) {
+    erro.textContent = /invalid-email|wrong-password|invalid-credential/i.test(err.code || '') ? 'E-mail ou senha incorretos.' :
+                       /too-many/.test(err.code || '') ? 'Muitas tentativas. Aguarde.' :
+                       /network/.test(err.code || '') ? 'Sem conexão.' : msgErro(err);
+    erro.hidden = false;
+  } finally { btn.disabled = false; btn.textContent = 'Entrar'; }
+});
+
+$('#logout').addEventListener('click', () => auth.signOut());
+$('#sheet-sair').addEventListener('click', () => auth.signOut());
+
+tickTimer = setInterval(() => {
+  if (!$('#app').hidden) { renderStatus(); renderConexao(); }
+}, 1000);
+
+// ================= MULTI-GARRAFÃO =================
+(function multiGarrafao() {
+  const $mg = id => document.getElementById(id);
+  let mgSyncTimer = null;
+
+  function renderMG() {
+    const s = S.status || {};
+    const c = S.config || {};
+    const total = Number(s.doses_total) || 0;
+    const atual = Number(s.dose_atual) || 0;
+    const completos = Number(s.doses_completas) || 0;
+    const pendentes = Number(s.doses_pendentes) || 0;
+    const aberto = !!s.cronometro_aberto;
+    const bombaOn = !!s.bomba_ativa;
+    const pedidoId = s.pedido_atual || '';
+
+    const orb = $mg('mg-orb');
+    if (orb) orb.classList.toggle('on', bombaOn);
+
+    if ($mg('mg-orb-main')) $mg('mg-orb-main').textContent = total ? `${completos}/${total}` : '—';
+    if ($mg('mg-orb-sub')) $mg('mg-orb-sub').textContent = bombaOn
+      ? `Saindo garrafão ${atual}…`
+      : (total ? (pendentes ? 'Aguardando próximo' : 'Concluído') : 'Sem pedido');
+
+    if ($mg('mg-pedido-id')) $mg('mg-pedido-id').textContent = pedidoId ? `#${pedidoId}` : 'Nenhum pedido em andamento';
+    if ($mg('mg-total')) $mg('mg-total').textContent = total || '—';
+    if ($mg('mg-completos')) $mg('mg-completos').textContent = completos;
+    if ($mg('mg-pendentes')) $mg('mg-pendentes').textContent = pendentes;
+    if ($mg('mg-cron')) $mg('mg-cron').textContent = aberto ? 'Rodando' : '—';
+
+    const prox = Number(s.proxima_dose_em) || 0;
+    if ($mg('mg-proxima')) {
+      if (total && pendentes && prox) {
+        const falta = Math.max(0, prox - agoraSec());
+        $mg('mg-proxima').textContent = falta
+          ? `Próximo garrafão em ${falta} s (intervalo: ${c.intervalo_doses_seg ?? '?'} s).`
+          : 'Liberando próximo garrafão…';
+      } else if (total && !pendentes) {
+        $mg('mg-proxima').textContent = 'Todos os garrafões pagos já saíram.';
+      } else {
+        $mg('mg-proxima').textContent = '—';
+      }
+    }
+
+    if ($mg('mg-cancelar')) $mg('mg-cancelar').hidden = !total;
+    if ($mg('mg-nota')) $mg('mg-nota').textContent = total
+      ? `Pedido #${pedidoId} em andamento — cancelar para os ${pendentes} restantes.`
+      : 'Sem pedido em andamento no momento.';
+
+    const banner = $mg('mg-banner');
+    const ativo = c.multi_garrafao !== false;
+    if (banner) {
+      banner.hidden = ativo;
+      if (!ativo && $mg('mg-banner-txt')) $mg('mg-banner-txt').textContent = 'Multi-garrafão está DESATIVADO. PIX com valor múltiplo será tratado como valor incorreto.';
+    }
+
+    if (!mgSyncTimer) {
+      if ($mg('mg-ativo')) $mg('mg-ativo').checked = ativo;
+      if ($mg('mg-max')) $mg('mg-max').value = c.max_garrafoes ?? 10;
+      if ($mg('mg-max-range')) $mg('mg-max-range').value = c.max_garrafoes ?? 10;
+      if ($mg('mg-intervalo')) $mg('mg-intervalo').value = c.intervalo_doses_seg ?? 25;
+      if ($mg('mg-intervalo-range')) $mg('mg-intervalo-range').value = c.intervalo_doses_seg ?? 25;
+    }
+
+    const max = c.max_garrafoes ?? 10;
+    const intv = c.intervalo_doses_seg ?? 25;
+    const vl = Number(c.valor) || 0;
+    if ($mg('mg-r1')) $mg('mg-r1').textContent = `🧴 Valor unitário: R$ ${vl.toFixed(2).replace('.', ',')} × até ${max} = R$ ${(vl * max).toFixed(2).replace('.', ',')}.`;
+    if ($mg('mg-r2')) $mg('mg-r2').textContent = `⏱️ Pausa de ${intv} s entre garrafões (para encher/trocar).`;
+    if ($mg('mg-r3')) $mg('mg-r3').textContent = ativo
+      ? '✅ PIX com valor múltiplo do unitário é aceito automaticamente.'
+      : '🚫 Multi desativado: só aceita exatamente 1 garrafão por PIX.';
+  }
+
+  async function salvarMG() {
+    const btn = $mg('mg-salvar');
+    const fbEl = $mg('mg-fb');
+    btn.disabled = true;
+    try {
+      await db.ref('/config').update({
+        multi_garrafao: $mg('mg-ativo').checked,
+        max_garrafoes: Math.max(1, Math.min(50, Number($mg('mg-max').value) || 10)),
+        intervalo_doses_seg: Math.max(5, Math.min(300, Number($mg('mg-intervalo').value) || 25)),
+      });
+      fb(fbEl, 'ok', 'Salvo. Aplicando no firmware em até 5 s…');
+      setTimeout(() => fb(fbEl, '', ''), 3000);
+    } catch (err) {
+      fb(fbEl, 'error', msgErro(err));
+    } finally {
+      btn.disabled = false;
+      mgSyncTimer = null;
+    }
+  }
+
+  async function cancelarMG() {
+    if (!(await confirmar('Cancelar pedido atual?', 'Os garrafões restantes não serão liberados.', 'Cancelar pedido', true))) return;
+    try {
+      await db.ref('/comandos').update({ cancelar_fila: true });
+      toast('Pedido de cancelamento enviado.', 'success');
+    } catch (err) {
+      toast(msgErro(err), 'error');
+    }
+  }
+
+  function bindMG() {
+    $mg('mg-salvar')?.addEventListener('click', salvarMG);
+    $mg('mg-cancelar')?.addEventListener('click', cancelarMG);
+    $mg('mg-ativo')?.addEventListener('change', () => { mgSyncTimer = setTimeout(() => mgSyncTimer = null, 800); });
+
+    const bindRange = (numId, rngId) => {
+      const n = $mg(numId), r = $mg(rngId);
+      if (!n || !r) return;
+      r.addEventListener('input', () => { mgSyncTimer = 1; n.value = r.value; });
+      n.addEventListener('input', () => {
+        mgSyncTimer = 1;
+        const v = Math.max(Number(n.min)||1, Math.min(Number(n.max)||100, Number(n.value)||0));
+        r.value = v;
+      });
+    };
+    bindRange('mg-max', 'mg-max-range');
+    bindRange('mg-intervalo', 'mg-intervalo-range');
+  }
+
+  function renderMGHistorico() {
+    const el = $mg('mg-historico');
+    if (!el) return;
+    const multi = (S.tx || []).filter(t => (Number(t.garrafoes) || 1) > 1);
+    if (!multi.length) { el.innerHTML = '<li class="empty">Nenhum pedido multi-garrafão ainda.</li>'; return; }
+    el.innerHTML = multi.slice(0, 20).map(t => `
+      <li class="row">
+        <span class="ic-circle primary">🧴</span>
+        <div class="row-main">
+          <div class="row-title">${esc(t.garrafoes)} garrafões · ${fmtCurta(quandoTx(t))}</div>
+          <div class="row-meta">#${esc(t.id)} · ${esc(statusInfo(t).l)}</div>
+        </div>
+        <div class="row-end">
+          <span class="row-val pos">${brl(t.valor)}</span>
+          <span class="badge ${statusInfo(t).c}">${esc(statusInfo(t).l)}</span>
+        </div>
+      </li>
+    `).join('');
+  }
+
+  window.__mgUpdate = function () {
+    if (!document.getElementById('p-multigarrafao')) return;
+    renderMG();
+    renderMGHistorico();
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindMG);
+  else bindMG();
+})();
+
+preencherHoras();
 </script>
 </body>
 </html>
