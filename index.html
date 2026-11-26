@@ -518,6 +518,7 @@
       <button class="nav-item" data-page="multigarrafao"><span class="ni">🧴</span>Multi-garrafão</button>
       <button class="nav-item" data-page="transacoes"><span class="ni">💰</span>Transações</button>
       <button class="nav-item" data-page="estornos"><span class="ni">↩️</span>Estornos<span class="nav-badge" id="nb-estornos" hidden>0</span></button>
+      <button class="nav-item" data-page="caixa"><span class="ni">🧾</span>Controle de Caixa</button>
       <button class="nav-item" data-page="relatorios"><span class="ni">📊</span>Relatórios</button>
       <button class="nav-item" data-page="conexao"><span class="ni">📡</span>Conexão</button>
       <button class="nav-item" data-page="logsesp"><span class="ni">📝</span>Logs ESP</button>
@@ -562,11 +563,9 @@
             <button class="eye" id="btn-olho" aria-pressed="false"><span id="olho-ic">👁️</span><span id="olho-txt">Ocultar</span></button>
           </div>
           <div class="cash-grid">
-            <div class="cash-hoje"><span class="cash-l">Total recebido hoje</span><span class="cash-v" id="cash-hoje">—</span><span class="cash-s" id="cash-hoje-s">Pix + liberações manuais</span></div>
-            <div><span class="cash-l">Valor no Pix hoje</span><span class="cash-v" id="cash-pix-hoje">—</span><span class="cash-s" id="cash-pix-hoje-s">—</span></div>
-            <div><span class="cash-l">Valor manual hoje</span><span class="cash-v" id="cash-manual-hoje">—</span><span class="cash-s" id="cash-manual-hoje-s">—</span></div>
-            <div><span class="cash-l">Total este mês</span><span class="cash-v" id="cash-mes">—</span><span class="cash-s" id="cash-mes-s">Pix + manual</span></div>
-            <div><span class="cash-l">Total este ano</span><span class="cash-v" id="cash-ano">—</span><span class="cash-s" id="cash-ano-s">Pix + manual</span></div>
+            <div class="cash-hoje"><span class="cash-l">Hoje</span><span class="cash-v" id="cash-hoje">—</span><span class="cash-s" id="cash-hoje-s">—</span></div>
+            <div><span class="cash-l">Este mês</span><span class="cash-v" id="cash-mes">—</span><span class="cash-s" id="cash-mes-s">—</span></div>
+            <div><span class="cash-l">Este ano</span><span class="cash-v" id="cash-ano">—</span><span class="cash-s" id="cash-ano-s">—</span></div>
           </div>
           <div class="cash-foot"><span id="cash-est">Estornado no mês: —</span><span id="cash-liq">Líquido do mês: —</span></div>
         </div>
@@ -666,6 +665,32 @@
               🛑 Cancelar pedido atual
             </button>
             <p class="note" id="mg-nota">Sem pedido em andamento no momento.</p>
+          </div>
+
+          <div class="card" style="grid-column:1/-1;border:1.5px solid var(--brand);">
+            <h2>Liberação manual · Multi-garrafões</h2>
+            <p class="hint">Escolha quantos garrafões serão liberados. Cada garrafão concluído será registrado por R$ 3,00 no caixa principal.</p>
+            <div class="two mt-s" style="align-items:end">
+              <div class="field" style="margin:0">
+                <label for="mg-manual-qtd">Quantidade de garrafões</label>
+                <input id="mg-manual-qtd" class="input" type="number" min="1" max="50" step="1" value="3">
+              </div>
+              <div class="field" style="margin:0">
+                <label>Valor previsto</label>
+                <div class="input" id="mg-manual-valor" style="display:flex;align-items:center;font-weight:800;color:var(--pos-ink)">R$ 9,00</div>
+              </div>
+            </div>
+            <div class="banner attn mt-s" id="mg-manual-aviso">A liberação sequencial exige que esta página permaneça aberta e conectada durante a operação. O firmware atual não foi alterado.</div>
+            <div class="row mt" style="gap:10px;flex-wrap:wrap">
+              <button class="btn btn-success" id="mg-manual-liberar">💧 Liberar manualmente</button>
+              <button class="btn btn-danger" id="mg-manual-parar" hidden>Interromper sequência</button>
+            </div>
+            <p class="fb" id="mg-manual-fb" aria-live="polite"></p>
+            <div class="mini-grid mt-s" style="grid-template-columns:repeat(3,1fr)">
+              <div><span class="mini-l">Concluídos</span><span class="mini-v" id="mg-manual-feitos">0</span></div>
+              <div><span class="mini-l">Restantes</span><span class="mini-v" id="mg-manual-restantes">0</span></div>
+              <div><span class="mini-l">Valor concluído</span><span class="mini-v" id="mg-manual-total">R$ 0,00</span></div>
+            </div>
           </div>
 
           <div class="card">
@@ -856,6 +881,32 @@
         </div>
       </section>
 
+      <section class="page" id="p-caixa" hidden>
+        <div class="sum-grid">
+          <div class="card sum s-ok"><span class="sum-l">Entradas registradas</span><span class="sum-v" id="cx-entradas">R$ 0,00</span><span class="sum-s">Pix + liberações manuais</span></div>
+          <div class="card sum s-warn"><span class="sum-l">Saídas registradas</span><span class="sum-v" id="cx-saidas">R$ 0,00</span><span class="sum-s">Despesas + estornos</span></div>
+          <div class="card sum"><span class="sum-l">Saldo operacional</span><span class="sum-v" id="cx-saldo">R$ 0,00</span><span class="sum-s">Entradas menos saídas</span></div>
+        </div>
+        <div class="card mt">
+          <div class="card-head"><div><h2>Registrar saída</h2><p class="hint">Registre abastecimento, energia e outras despesas da operação.</p></div></div>
+          <form id="cx-form">
+            <div class="field"><label for="cx-tipo">Tipo de despesa</label><select class="input" id="cx-tipo" required><option value="abastecimento">Abastecimento de água</option><option value="energia">Energia elétrica</option><option value="outra">Outra despesa</option></select></div>
+            <div class="campo-2 mt-s">
+              <div class="field" style="margin:0"><label for="cx-valor">Valor pago (R$)</label><input class="input" id="cx-valor" type="number" min="0.01" step="0.01" placeholder="0,00" required></div>
+              <div class="field" style="margin:0" id="cx-litros-wrap"><label for="cx-litros">Litros abastecidos</label><input class="input" id="cx-litros" type="number" min="1" step="1" placeholder="Ex.: 1000"></div>
+            </div>
+            <div class="field mt-s"><label for="cx-descricao">Descrição / fornecedor / observação</label><input class="input" id="cx-descricao" maxlength="180" placeholder="Ex.: fornecedor de água, conta de novembro..."></div>
+            <button class="btn btn-primary btn-block mt-s" id="cx-salvar" type="submit">＋ Registrar saída</button>
+            <p class="fb" id="cx-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="card mt">
+          <div class="card-head"><div><h2>Histórico de saídas</h2><p class="hint">Lançamentos registrados no caixa principal.</p></div></div>
+          <div class="table-wrap"><table class="rel"><thead><tr><th>Data / hora</th><th>Tipo</th><th>Detalhes</th><th class="num">Valor</th></tr></thead><tbody id="cx-lista"></tbody></table></div>
+          <p class="note" id="cx-vazio">Nenhuma saída registrada ainda.</p>
+        </div>
+      </section>
+
       <section class="page" id="p-relatorios" hidden>
         <div class="card">
           <div class="card-head"><div><h2>Gerar relatório</h2><p class="hint">Filtre e baixe em PDF, Excel ou CSV para o Power BI.</p></div></div>
@@ -892,7 +943,7 @@
               <button type="button" class="chip" data-v="recusado">Recusados</button>
             </div>
           </div>
-          <label class="check mt-s"><input type="checkbox" id="rel-manual" checked> Incluir liberações manuais</label>
+          <label class="check mt-s"><input type="checkbox" id="rel-manual"> Incluir liberações manuais</label>
           <p class="fb" id="fb-rel"></p>
           <button class="btn btn-primary btn-block" id="btn-gerar">📊 Gerar relatório</button>
         </div>
@@ -900,7 +951,7 @@
         <div class="card mt" id="rel-res" hidden>
           <div class="card-head"><div><h2>Resultado</h2><p class="hint" id="rel-periodo-txt"></p></div></div>
           <div class="sum-grid">
-            <div class="card sum"><span class="sum-l">Liberações no período</span><span class="sum-v" id="r-qtd">0</span><span class="sum-s" id="r-bruto">—</span></div>
+            <div class="card sum"><span class="sum-l">PIX no período</span><span class="sum-v" id="r-qtd">0</span><span class="sum-s" id="r-bruto">—</span></div>
             <div class="card sum s-warn"><span class="sum-l">Estornado</span><span class="sum-v" id="r-est">—</span><span class="sum-s" id="r-est-n">—</span></div>
             <div class="card sum s-ok"><span class="sum-l">Líquido</span><span class="sum-v" id="r-liq">—</span><span class="sum-s">bruto − estornos</span></div>
           </div>
@@ -911,6 +962,19 @@
           </div>
           <div class="table-wrap mt"><table class="rel"><thead id="rel-head"></thead><tbody id="rel-body"></tbody></table></div>
           <p class="note" id="rel-nota"></p>
+        </div>
+        <div class="card mt">
+          <div class="card-head"><div><h2>Relatório financeiro do caixa</h2><p class="hint">Entradas, saídas, custos de abastecimento e saldo no período selecionado acima.</p></div></div>
+          <button class="btn btn-primary btn-block" id="cx-rel-gerar">Gerar relatório financeiro</button>
+          <div id="cx-rel-resultado" hidden>
+            <div class="sum-grid mt-s">
+              <div class="card sum s-ok"><span class="sum-l">Entradas</span><span class="sum-v" id="cx-rel-entradas">—</span><span class="sum-s" id="cx-rel-entradas-detalhe">Pix + manual</span></div>
+              <div class="card sum s-warn"><span class="sum-l">Saídas</span><span class="sum-v" id="cx-rel-saidas">—</span><span class="sum-s" id="cx-rel-saidas-detalhe">Despesas + estornos</span></div>
+              <div class="card sum"><span class="sum-l">Saldo do período</span><span class="sum-v" id="cx-rel-saldo">—</span><span class="sum-s">Entradas − saídas</span></div>
+            </div>
+            <div class="table-wrap mt"><table class="rel"><thead><tr><th>Data / hora</th><th>Movimento</th><th>Descrição</th><th class="num">Valor</th></tr></thead><tbody id="cx-rel-lista"></tbody></table></div>
+            <div class="exp-btns mt"><button class="btn btn-ghost" id="cx-rel-csv">📊 CSV do caixa</button><button class="btn btn-ghost" id="cx-rel-pdf">📄 Imprimir / PDF</button></div>
+          </div>
         </div>
       </section>
 
@@ -1230,25 +1294,23 @@ const TIPO_EV = { queda:{ic:'📡',t:'Ficou offline'}, sem_energia:{ic:'🔌',t:
 
 const TITULOS = {
   geral:'Visão Geral', bomba:'Controle da Bomba', multigarrafao:'Multi-garrafão',
-  transacoes:'Transações', estornos:'Estornos', relatorios:'Relatórios',
+  transacoes:'Transações', estornos:'Estornos', caixa:'Controle de Caixa', relatorios:'Relatórios',
   conexao:'Conexão', logsesp:'Logs ESP', logsapi:'Logs API',
   config:'Configurações', ota:'Atualização OTA'
 };
 
-const VALOR_LIBERACAO_MANUAL = 3.00;
 const isManual = t => t.origem === 'manual_dash' || String(t.id || '').startsWith('manual');
-const valorTx = t => Number(t.valor) || (isManual(t) ? VALOR_LIBERACAO_MANUAL : 0);
-const quandoTx = t => toSec(t.bomba_inicio) || toSec(t.data_pagamento_utc) || toSec(t.processado_em);
+const valorTx = t => Number(t.valor) || 0;
+const quandoTx = t => toSec(t.data_pagamento_utc) || toSec(t.processado_em);
 const motivoTx = t => t.motivo_estorno || t.motivo || LEGADO[t.origem] || (t.status === 'ignorado_fora_da_janela' ? 'fora_da_janela' : '');
 const precisaDecisao = t => t.status === 'aguardando_autorizacao' || t.status === 'ignorado_fora_da_janela';
 const statusInfo = t => STATUS[t.status] || { l: t.status || '—', c: '' };
 
-function novoEstado(){ return { status:{}, config:{}, comandos:{}, dev:{}, tx:{}, logsEsp:[], logsApi:[], conexao:[], ano:null, ok:{} }; }
+function novoEstado(){ return { status:{}, config:{}, comandos:{}, dev:{}, tx:{}, txCaixa:{}, saidas:{}, logsEsp:[], logsApi:[], conexao:[], ano:null, ok:{} }; }
 let S = novoEstado();
 const F = { busca:'', status:'todos', motivo:'todos', esp:'todos', api:'todos', hist:'todos', rel:new Set() };
 let offs = [], tickTimer = null, netTimer = null, anoTimer = null;
 let bombaDesde = null, bombaAnterior = null, cmd = null, esperaTempo = null, esperaRegras = null;
-let sessaoManualBomba = null;
 let notifSessao = [], espOnlineAnterior = null, jaNotificadas = new Set(), sessaoInicio = agoraSec();
 let relatorio = [], relMeta = null;
 let ocultar = lsGet('va_ocultar', '0') === '1';
@@ -1284,7 +1346,9 @@ function iniciarDados() {
   listen(db.ref('/config'), 'configurações', v => { S.config = v || {}; renderConfig(); renderRegras(); renderSeguranca(); renderStatus(); });
   listen(db.ref('/comandos'), 'comandos', v => { S.comandos = v || {}; avancarCmd(); });
   listen(db.ref('/developer'), 'atualização', v => { S.dev = v || {}; renderOta(); });
-  listen(db.ref('/transacoes').limitToLast(400), 'transações', v => { S.tx = v || {}; juntarTx(); });
+  listen(db.ref('/transacoes').limitToLast(400), 'transações', v => { S.tx = v || {}; juntarTx(); renderCaixa(); });
+  listen(db.ref('/transacoes'), 'movimentações para o caixa', v => { S.txCaixa = v || {}; renderCaixa(); });
+  listen(db.ref('/caixa/saidas'), 'saídas do caixa', v => { S.saidas = v || {}; renderCaixa(); });
   listen(db.ref('/logs/esp').limitToLast(150), 'logs da ESP', v => { S.logsEsp = ordenarLogs(v); renderLogsEsp(); renderNotificacoes(); });
   listen(db.ref('/logs/api').limitToLast(150), 'logs da API', v => { S.logsApi = ordenarLogs(v); renderLogsApi(); });
   listen(db.ref('/logs/conexao').limitToLast(200), 'histórico de conexão', v => { S.conexao = ordenarLogs(v); renderConexao(); renderNotificacoes(); });
@@ -1295,7 +1359,7 @@ function pararDados() {
   offs.forEach(f => f()); offs = [];
   clearInterval(anoTimer); anoTimer = null;
   S = novoEstado();
-  cmd = null; bombaDesde = null; bombaAnterior = null; sessaoManualBomba = null; notifSessao = []; jaNotificadas = new Set(); espOnlineAnterior = null;
+  cmd = null; bombaDesde = null; bombaAnterior = null; notifSessao = []; jaNotificadas = new Set(); espOnlineAnterior = null;
 }
 async function carregarAno() {
   try {
@@ -1306,7 +1370,7 @@ async function carregarAno() {
       const v = c.val(); if (!v || typeof v !== 'object') return;
       const t = { ...v, id: v.id != null ? String(v.id) : c.key };
       if (quandoTx(t) < ini) return;
-      if (t.status === 'liberado') { liq += valorTx(t); n++; }
+      if (t.status === 'liberado' || (isManual(t) && t.status === 'parcial' && valorTx(t) > 0)) { liq += valorTx(t); n++; }
       if (t.status === 'estornado') est += Number(t.valor_estornado || t.valor) || 0;
     });
     S.ano = { liq, est, n };
@@ -1324,36 +1388,8 @@ function estadoEsp() {
 const tempoBomba = () => Number(S.status.tempo_bomba_aplicado) || Number(S.config.tempo_bomba_seg) || 30;
 function trackBomba() {
   const ativa = !!S.status.bomba_ativa;
-  const agoraMs = Date.now();
-  // Só classifica como manual quando a ligação foi solicitada pelo botão do painel.
-  if (ativa && bombaAnterior === false) {
-    bombaDesde = agoraMs;
-    if (cmd && cmd.alvo === true && cmd.path === 'ligar_bomba' && !sessaoManualBomba) {
-      const ref = db.ref('/transacoes').push();
-      const inicio = Math.floor(agoraMs / 1000);
-      sessaoManualBomba = { id: ref.key, ref, inicio, inicioMs: agoraMs };
-      const registro = {
-        id: ref.key, status: 'liberado', origem: 'manual_dash', motivo: 'manual',
-        valor: VALOR_LIBERACAO_MANUAL, moeda: 'BRL', processado_em: inicio,
-        bomba_inicio: inicio, bomba_fim: null, duracao_segundos: null,
-        tempo_bomba_configurado_seg: tempoBomba(), garrafoes: 1,
-        operador: auth.currentUser?.email || 'painel',
-        descricao: 'Liberação manual da bomba pelo painel'
-      };
-      ref.set(registro).catch(err => toast('A bomba foi ligada, mas não foi possível salvar a venda manual no Firebase: ' + msgErro(err), 'error'));
-    }
-  }
-  if (!ativa && bombaAnterior === true) {
-    bombaDesde = null;
-    if (sessaoManualBomba) {
-      const fimMs = agoraMs, fim = Math.floor(fimMs / 1000);
-      const duracao = Math.max(0, Math.round((fimMs - sessaoManualBomba.inicioMs) / 1000));
-      sessaoManualBomba.ref.update({ bomba_fim: fim, duracao_segundos: duracao, bomba_status: 'finalizada' })
-        .catch(err => toast('Não foi possível finalizar o registro da liberação manual: ' + msgErro(err), 'error'));
-      sessaoManualBomba = null;
-    }
-  }
-  if (!ativa && bombaAnterior !== true) bombaDesde = null;
+  if (ativa && bombaAnterior === false) bombaDesde = Date.now();
+  if (!ativa) bombaDesde = null;
   bombaAnterior = ativa;
 }
 function textoRestante() {
@@ -1428,11 +1464,6 @@ function txRow(t, opts = {}) {
   const det = `<div class="det">
     ${linhaDet('Pago em', fmtData(t.data_pagamento_utc))}
     ${linhaDet('Processado em', fmtData(t.processado_em))}
-    ${linhaDet('Início da bomba', fmtData(t.bomba_inicio))}
-    ${linhaDet('Fim da bomba', fmtData(t.bomba_fim))}
-    ${linhaDet('Duração da bomba', t.duracao_segundos != null ? `${Number(t.duracao_segundos)} segundos` : (isManual(t) ? 'Em andamento / aguardando fim' : ''))}
-    ${linhaDet('Valor registrado', isManual(t) ? brl(valorTx(t)) : '')}
-    ${linhaDet('Operador', t.operador || '')}
     ${linhaDet('Motivo', MOTIVO[mot] || mot)}
     ${linhaDet('Origem', ORIGEM[t.origem] || t.origem)}
     ${linhaDet('Garrafões', t.garrafoes != null ? String(t.garrafoes) : '')}
@@ -1464,8 +1495,8 @@ function txRow(t, opts = {}) {
     data_invalida: 'data ilegível', multi_garrafoes: 'múltiplos garrafões',
   };
   const [ic, cor] = ICONE[t.status] || ['•', ''];
-  const sinal = t.status === 'liberado' ? 'pos' : (t.status === 'estornado' ? 'neg' : '');
-  const prefixo = t.status === 'liberado' ? '+ ' : (t.status === 'estornado' ? '− ' : '');
+  const sinal = t.status === 'liberado' && !manual ? 'pos' : (t.status === 'estornado' ? 'neg' : '');
+  const prefixo = t.status === 'liberado' && !manual ? '+ ' : (t.status === 'estornado' ? '− ' : '');
   const titulo = manual ? 'Liberação manual' : (TITULO[t.status] || 'Pagamento');
   const garraf = Number(t.garrafoes) > 1 ? ` · 🧴 ${t.garrafoes}` : '';
   const extra = CURTO[mot] && t.status !== 'liberado' ? ` · ${CURTO[mot]}` : '';
@@ -1475,7 +1506,7 @@ function txRow(t, opts = {}) {
       <div class="row-title">${esc(titulo)}</div>
       <div class="row-meta">${fmtCurta(quandoTx(t))}${esc(extra)}${manual ? '' : ' · #' + esc(t.id)}${esc(garraf)}${esc(atraso)}</div>
     </div>
-    <div class="row-end"><span class="row-val ${sinal}">${prefixo + brl(valorTx(t))}</span><span class="badge ${st.c}">${esc(st.l)}</span></div>
+    <div class="row-end"><span class="row-val ${sinal}">${prefixo + brl(t.valor)}</span><span class="badge ${st.c}">${esc(st.l)}</span></div>
     ${det}
   </li>`;
 }
@@ -1494,29 +1525,23 @@ function mascara(v) { return ocultar ? 'R$ •••••' : brl(v); }
 
 function renderDinheiro() {
   const hoje = dayKey(agoraSec()), mes = hoje.slice(0, 7);
-  let pixHoje = 0, manualHoje = 0, pixMes = 0, manualMes = 0, est = 0;
+  let d = 0, dm = 0, dn = 0, dmn = 0, m = 0, mm = 0, mn = 0, mmn = 0, est = 0;
   for (const t of S.tx) {
     const k = dayKey(quandoTx(t));
-    if (t.status === 'liberado') {
-      if (k === hoje) { if (isManual(t)) manualHoje += valorTx(t); else pixHoje += valorTx(t); }
-      if (k.startsWith(mes)) { if (isManual(t)) manualMes += valorTx(t); else pixMes += valorTx(t); }
+    if (t.status === 'liberado' || (isManual(t) && t.status === 'parcial' && valorTx(t) > 0)) {
+      if (k === hoje) { if (isManual(t)) { dm += valorTx(t); dmn++; } else { d += valorTx(t); dn++; } }
+      if (k.startsWith(mes)) { if (isManual(t)) { mm += valorTx(t); mmn++; } else { m += valorTx(t); mn++; } }
     }
     if (t.status === 'estornado' && dayKey(toSec(t.estornado_em) || quandoTx(t)).startsWith(mes)) est += Number(t.valor_estornado || t.valor) || 0;
   }
-  const totalHoje = pixHoje + manualHoje, totalMes = pixMes + manualMes;
-  $('#cash-hoje').textContent = mascara(totalHoje);
-  $('#cash-hoje-s').textContent = `${mascara(pixHoje)} no Pix + ${mascara(manualHoje)} manual`;
-  $('#cash-pix-hoje').textContent = mascara(pixHoje);
-  $('#cash-pix-hoje-s').textContent = `${S.tx.filter(t => t.status === 'liberado' && !isManual(t) && dayKey(quandoTx(t)) === hoje).length} pagamento(s)`;
-  $('#cash-manual-hoje').textContent = mascara(manualHoje);
-  $('#cash-manual-hoje-s').textContent = `${S.tx.filter(t => t.status === 'liberado' && isManual(t) && dayKey(quandoTx(t)) === hoje).length} liberação(ões) × R$ 3,00`;
-  $('#cash-mes').textContent = mascara(totalMes);
-  $('#cash-mes-s').textContent = `${mascara(pixMes)} Pix + ${mascara(manualMes)} manual`;
-  const totalAno = S.ano ? S.ano.liq : null;
-  $('#cash-ano').textContent = totalAno == null ? '…' : mascara(totalAno);
-  $('#cash-ano-s').textContent = S.ano ? `${S.ano.n} liberações no ano (Pix + manual)` : 'calculando…';
+  $('#cash-hoje').textContent = mascara(d + dm);
+  $('#cash-hoje-s').textContent = `PIX ${mascara(d)} · Manual ${mascara(dm)} (${dn + dmn} operações)`;
+  $('#cash-mes').textContent = mascara(m + mm);
+  $('#cash-mes-s').textContent = `PIX ${mascara(m)} · Manual ${mascara(mm)} (${mn + mmn} operações)`;
+  $('#cash-ano').textContent = S.ano ? mascara(S.ano.liq) : '…';
+  $('#cash-ano-s').textContent = S.ano ? `${S.ano.n} operações (PIX + manual)` : 'calculando…';
   $('#cash-est').textContent = `Estornado no mês: ${mascara(est)}`;
-  $('#cash-liq').textContent = `Líquido do mês: ${mascara(totalMes - est)}`;
+  $('#cash-liq').textContent = `Líquido do mês: ${mascara(m + mm)}`;
   $('#olho-ic').textContent = ocultar ? '🙈' : '👁️';
   $('#olho-txt').textContent = ocultar ? 'Mostrar' : 'Ocultar';
   $('#btn-olho').setAttribute('aria-pressed', ocultar ? 'true' : 'false');
@@ -1524,8 +1549,10 @@ function renderDinheiro() {
 
 function renderResumoGeral() {
   const hoje = dayKey(agoraSec());
-  const libs = S.tx.filter(t => t.status === 'liberado' && dayKey(quandoTx(t)) === hoje);
-  kpi('hoje', S.ok['transações'] ? String(libs.length) : '—', `${mascara(libs.filter(t => !isManual(t)).reduce((a, t) => a + valorTx(t), 0))} Pix + ${mascara(libs.filter(isManual).reduce((a, t) => a + valorTx(t), 0))} manual`);
+  const libs = S.tx.filter(t => (t.status === 'liberado' || (isManual(t) && t.status === 'parcial' && valorTx(t) > 0)) && dayKey(quandoTx(t)) === hoje);
+  const pixHoje = libs.filter(t => !isManual(t)).reduce((a, t) => a + valorTx(t), 0);
+  const manualHoje = libs.filter(isManual).reduce((a, t) => a + valorTx(t), 0);
+  kpi('hoje', S.ok['transações'] ? String(libs.length) : '—', `PIX ${mascara(pixHoje)} · Manual ${mascara(manualHoje)}`);
   $('#recentes').innerHTML = S.tx.length
     ? S.tx.slice(0, 5).map(t => txRow(t, { acoes:false })).join('')
     : `<li class="empty">${S.ok['transações'] ? 'Nenhuma transação ainda.' : 'Carregando…'}</li>`;
@@ -1873,6 +1900,72 @@ function periodoRel() {
   return { de: null, ate: null };
 }
 
+function listaSaidasCaixa() {
+  return Object.entries(S.saidas || {}).filter(([,v]) => v && typeof v === 'object').map(([id,v]) => ({...v,id})).sort((a,b)=>(Number(b.criado_em)||0)-(Number(a.criado_em)||0));
+}
+function transacoesCaixa() {
+  const fonte = Object.keys(S.txCaixa || {}).length ? S.txCaixa : S.tx;
+  return Object.entries(fonte || {}).filter(([,t])=>t&&typeof t==='object').map(([k,t])=>({...t,id:t.id!=null?String(t.id):k}));
+}
+function entradasCaixa() {
+  return transacoesCaixa().filter(t => t.status === 'liberado' || (isManual(t) && t.status === 'parcial' && valorTx(t) > 0));
+}
+function renderCaixa() {
+  const entradas = entradasCaixa().reduce((a,t)=>a+valorTx(t),0);
+  const despesas = listaSaidasCaixa().reduce((a,x)=>a+(Number(x.valor)||0),0);
+  const estornos = transacoesCaixa().filter(t=>t.status==='estornado').reduce((a,t)=>a+(Number(t.valor_estornado||t.valor)||0),0);
+  if ($('#cx-entradas')) $('#cx-entradas').textContent = brl(entradas);
+  if ($('#cx-saidas')) $('#cx-saidas').textContent = brl(despesas+estornos);
+  if ($('#cx-saldo')) $('#cx-saldo').textContent = brl(entradas-despesas-estornos);
+  const rows = listaSaidasCaixa();
+  if ($('#cx-lista')) $('#cx-lista').innerHTML = rows.map(x=>`<tr><td>${fmtData(x.criado_em)}</td><td>${esc(x.tipo_label||x.tipo||'Despesa')}</td><td>${esc(x.descricao||'—')}${x.litros?`<br><small>${Number(x.litros).toLocaleString('pt-BR')} litros</small>`:''}<br><small>${esc(x.criado_por||'Operador não identificado')}</small></td><td class="num">${brl(x.valor)}</td></tr>`).join('');
+  if ($('#cx-vazio')) $('#cx-vazio').hidden = rows.length > 0;
+}
+function periodoInclui(ts, de, ate) { const n=Number(ts)||0; return (de==null||n>=de) && (ate==null||n<ate); }
+let relatorioCaixaCSV = '';
+function gerarRelatorioCaixa() {
+  const {de,ate}=periodoRel();
+  const tx=entradasCaixa().filter(t=>periodoInclui(quandoTx(t),de,ate));
+  const despesas=listaSaidasCaixa().filter(x=>periodoInclui(x.criado_em,de,ate));
+  const estornos=transacoesCaixa().filter(t=>t.status==='estornado'&&periodoInclui(quandoTx(t),de,ate));
+  const pix=tx.filter(t=>!isManual(t)).reduce((a,t)=>a+valorTx(t),0);
+  const manual=tx.filter(isManual).reduce((a,t)=>a+valorTx(t),0);
+  const saidaDesp=despesas.reduce((a,x)=>a+(Number(x.valor)||0),0);
+  const saidaEst=estornos.reduce((a,t)=>a+(Number(t.valor_estornado||t.valor)||0),0);
+  const saldo=pix+manual-saidaDesp-saidaEst;
+  $('#cx-rel-entradas').textContent=brl(pix+manual);
+  $('#cx-rel-entradas-detalhe').textContent=`Pix ${brl(pix)} · Manual ${brl(manual)}`;
+  $('#cx-rel-saidas').textContent=brl(saidaDesp+saidaEst);
+  const totalLitros=despesas.filter(x=>x.tipo==='abastecimento').reduce((a,x)=>a+(Number(x.litros)||0),0);
+  const custoAbastecimento=despesas.filter(x=>x.tipo==='abastecimento').reduce((a,x)=>a+(Number(x.valor)||0),0);
+  $('#cx-rel-saidas-detalhe').textContent=`Despesas ${brl(saidaDesp)} · Estornos ${brl(saidaEst)} · ${totalLitros.toLocaleString('pt-BR')} L abastecidos`;
+  $('#cx-rel-saidas-detalhe').title = totalLitros ? `Custo médio do abastecimento: ${brl(custoAbastecimento/totalLitros)} por litro` : 'Sem abastecimento registrado no período';
+  $('#cx-rel-saldo').textContent=brl(saldo);
+  const mov=[];
+  tx.forEach(t=>mov.push({ts:quandoTx(t),tipo:isManual(t)?'Entrada manual':'Entrada Pix',desc:`${t.garrafoes||1} garrafão(ões) · ${t.id}`,valor:valorTx(t)}));
+  despesas.forEach(x=>mov.push({ts:Number(x.criado_em)||0,tipo:'Saída · '+(x.tipo_label||x.tipo),desc:`${x.descricao||'—'}${x.litros?' · '+Number(x.litros).toLocaleString('pt-BR')+' litros':''}`,valor:-Number(x.valor||0)}));
+  estornos.forEach(t=>mov.push({ts:quandoTx(t),tipo:'Saída · Estorno',desc:`Estorno da transação ${t.id}`,valor:-Number(t.valor_estornado||t.valor||0)}));
+  mov.sort((a,b)=>a.ts-b.ts);
+  $('#cx-rel-lista').innerHTML=mov.map(m=>`<tr><td>${fmtData(m.ts)}</td><td>${esc(m.tipo)}</td><td>${esc(m.desc)}</td><td class="num">${m.valor<0?'− ':''}${brl(Math.abs(m.valor))}</td></tr>`).join('');
+  if (!mov.length) $('#cx-rel-lista').innerHTML='<tr><td colspan="4">Nenhuma movimentação no período.</td></tr>';
+  const linhas=[['Data/hora','Movimento','Descrição','Valor (R$)'],...mov.map(m=>[fmtData(m.ts),m.tipo,m.desc,m.valor.toFixed(2).replace('.',',')]),['','','Entradas Pix',pix.toFixed(2).replace('.',',')],['','','Entradas manuais',manual.toFixed(2).replace('.',',')],['','','Despesas',(-saidaDesp).toFixed(2).replace('.',',')],['','','Estornos',(-saidaEst).toFixed(2).replace('.',',')],['','','SALDO',saldo.toFixed(2).replace('.',',')]];
+  relatorioCaixaCSV=linhas.map(l=>l.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n');
+  $('#cx-rel-resultado').hidden=false;
+}
+async function registrarSaidaCaixa(e) {
+  e.preventDefault();
+  const tipo=$('#cx-tipo').value, valor=Number($('#cx-valor').value), litros=Number($('#cx-litros').value)||0;
+  const descricao=$('#cx-descricao').value.trim();
+  if (!Number.isFinite(valor)||valor<=0) { fb($('#cx-feedback'),'error','Informe um valor válido maior que zero.'); return; }
+  if (tipo==='abastecimento' && litros<=0) { fb($('#cx-feedback'),'error','Informe a quantidade de litros abastecidos.'); return; }
+  const labels={abastecimento:'Abastecimento de água',energia:'Energia elétrica',outra:'Outra despesa'};
+  const payload={tipo,tipo_label:labels[tipo],valor,litros:tipo==='abastecimento'?litros:null,descricao,criado_em:agoraSec(),criado_por:auth.currentUser?.email||'Operador não identificado'};
+  const btn=$('#cx-salvar'); btn.disabled=true;
+  try { await db.ref('/caixa/saidas').push(payload); $('#cx-form').reset(); $('#cx-litros-wrap').hidden=false; fb($('#cx-feedback'),'ok','Saída registrada no caixa principal.'); toast('Despesa registrada.','success'); }
+  catch(err) { fb($('#cx-feedback'),'error',msgErro(err)); }
+  finally { btn.disabled=false; }
+}
+
 function gerarRelatorio() {
   const { de, ate } = periodoRel();
   const sel = F.rel;
@@ -1891,25 +1984,21 @@ function gerarRelatorio() {
   if (!$('#rel-manual').checked) arr = arr.filter(t => !isManual(t));
   relatorio = arr;
   relMeta = { de, ate };
-  const liberadas = arr.filter(t => t.status === 'liberado');
-  const pixTot = liberadas.filter(t => !isManual(t)).reduce((a, t) => a + valorTx(t), 0);
-  const manualTot = liberadas.filter(isManual).reduce((a, t) => a + valorTx(t), 0);
-  const tot = pixTot + manualTot;
+  const tot = arr.filter(t => t.status === 'liberado').reduce((a, t) => a + valorTx(t), 0);
   const est = arr.filter(t => t.status === 'estornado').reduce((a, t) => a + Number(t.valor_estornado || t.valor || 0), 0);
   $('#r-qtd').textContent = arr.length;
-  $('#r-bruto').textContent = `${brl(tot)} · Pix ${brl(pixTot)} · Manual ${brl(manualTot)}`;
+  $('#r-bruto').textContent = brl(tot);
   $('#r-est').textContent = brl(est);
   $('#r-est-n').textContent = `${arr.filter(t => t.status === 'estornado').length} transações`;
   $('#r-liq').textContent = brl(tot - est);
   $('#rel-periodo-txt').textContent = de != null ? `${fmtData(de)} → ${fmtData(ate)}` : 'Todo o período carregado';
-  $('#rel-head').innerHTML = `<tr><th>Quando</th><th>ID</th><th>Status</th><th>Motivo</th><th>Início</th><th>Fim</th><th>Duração</th><th class="num">Valor</th></tr>`;
+  $('#rel-head').innerHTML = `<tr><th>Quando</th><th>ID</th><th>Status</th><th>Motivo</th><th class="num">Valor</th></tr>`;
   $('#rel-body').innerHTML = arr.map(t => `<tr>
     <td>${fmtCurta(quandoTx(t))}</td>
     <td>${esc(t.id)}</td>
     <td>${esc(statusInfo(t).l)}</td>
     <td>${esc(MOTIVO[motivoTx(t)] || motivoTx(t) || '—')}</td>
-    <td>${isManual(t) ? fmtData(t.bomba_inicio) : '—'}</td><td>${isManual(t) ? fmtData(t.bomba_fim) : '—'}</td><td>${isManual(t) && t.duracao_segundos != null ? `${Number(t.duracao_segundos)} s` : '—'}</td>
-    <td class="num">${brl(valorTx(t))}</td></tr>`).join('');
+    <td class="num">${brl(t.valor)}</td></tr>`).join('');
   $('#rel-nota').textContent = arr.length ? '' : 'Nenhum registro no período selecionado.';
   $('#rel-res').hidden = false;
 }
@@ -1924,8 +2013,8 @@ function baixar(nome, tipo, conteudo) {
 }
 
 function relCSV() {
-  const linhas = [['Quando', 'ID', 'Status', 'Origem', 'Motivo', 'Valor', 'Início da bomba', 'Fim da bomba', 'Duração (s)', 'Garrafões']];
-  for (const t of relatorio) linhas.push([fmtData(quandoTx(t)), t.id, statusInfo(t).l, ORIGEM[t.origem] || t.origem || '', MOTIVO[motivoTx(t)] || motivoTx(t) || '', valorTx(t), fmtData(t.bomba_inicio), fmtData(t.bomba_fim), t.duracao_segundos ?? '', t.garrafoes || 1]);
+  const linhas = [['Quando', 'ID', 'Status', 'Motivo', 'Valor', 'Garrafões']];
+  for (const t of relatorio) linhas.push([fmtData(quandoTx(t)), t.id, statusInfo(t).l, MOTIVO[motivoTx(t)] || motivoTx(t) || '', t.valor, t.garrafoes || 1]);
   return linhas.map(l => l.map(c => `"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n');
 }
 
@@ -2056,6 +2145,11 @@ $$('#rel-status .chip').forEach(ch => ch.addEventListener('click', () => {
   F.rel = set;
 }));
 $('#btn-gerar').addEventListener('click', gerarRelatorio);
+$('#cx-form').addEventListener('submit', registrarSaidaCaixa);
+$('#cx-tipo').addEventListener('change',()=>{ $('#cx-litros-wrap').hidden=$('#cx-tipo').value!=='abastecimento'; });
+$('#cx-rel-gerar').addEventListener('click',gerarRelatorioCaixa);
+$('#cx-rel-csv').addEventListener('click',()=>baixar('relatorio_financeiro_caixa.csv','text/csv;charset=utf-8',relatorioCaixaCSV));
+$('#cx-rel-pdf').addEventListener('click',()=>{const w=window.open('','_blank'); if(!w){toast('Permita pop-ups para imprimir o relatório.','error');return;} w.document.write(`<meta charset="utf-8"><h2>Relatório financeiro do caixa</h2><pre style="font:12px Arial;white-space:pre-wrap">${esc(relatorioCaixaCSV)}</pre>`);w.document.close();w.focus();w.print();});
 $('#exp-csv').addEventListener('click', () => baixar('relatorio.csv', 'text/csv', relCSV()));
 $('#exp-pdf').addEventListener('click', () => {
   const w = window.open('', '_blank');
@@ -2267,9 +2361,96 @@ tickTimer = setInterval(() => {
     }
   }
 
+  let manualMultiAtivo = false, manualMultiParar = false;
+  const PRECO_MANUAL_GARRAFAO = 3;
+  const fmtManual = v => Number(v || 0).toLocaleString('pt-BR', {style:'currency',currency:'BRL'});
+  function atualizarValorManual() {
+    const q = Math.max(1, Math.min(50, Math.floor(Number($mg('mg-manual-qtd')?.value) || 1)));
+    if ($mg('mg-manual-valor')) $mg('mg-manual-valor').textContent = fmtManual(q * PRECO_MANUAL_GARRAFAO);
+  }
+  function aguardarEstadoBomba(alvo, timeoutMs) {
+    return new Promise((resolve, reject) => {
+      let finalizado = false;
+      const ref = db.ref('/status/bomba_ativa');
+      const timer = setTimeout(() => terminar(new Error('Tempo esgotado aguardando resposta da bomba.')), timeoutMs);
+      function terminar(err) { if (finalizado) return; finalizado = true; clearTimeout(timer); ref.off('value', onValue); err ? reject(err) : resolve(); }
+      function onValue(snap) { if (!!snap.val() === alvo) terminar(); }
+      ref.on('value', onValue, err => terminar(err));
+    });
+  }
+  async function liberarManualMulti() {
+    if (manualMultiAtivo) return;
+    const e = estadoEsp();
+    if (!e.on) { toast('A máquina precisa estar online para a liberação manual múltipla.', 'error'); return; }
+    if (S.status.bomba_ativa) { toast('A bomba já está ligada. Aguarde finalizar.', 'error'); return; }
+    const qtd = Math.max(1, Math.min(50, Math.floor(Number($mg('mg-manual-qtd').value) || 1)));
+    if (qtd > Number(S.config.max_garrafoes || 50)) { toast(`O limite configurado é ${S.config.max_garrafoes || 50} garrafões.`, 'error'); return; }
+    const valorPrevisto = qtd * PRECO_MANUAL_GARRAFAO;
+    const ok = await pedirSenha('Confirmar liberação manual múltipla', `Serão liberados ${qtd} garrafões, em sequência. Cada garrafão concluído será lançado por R$ 3,00. Valor máximo: ${fmtManual(valorPrevisto)}.`, 'Confirmar e liberar');
+    if (!ok) return;
+    if (!await confirmar('Iniciar liberação manual?', `A bomba será acionada ${qtd} vez(es), com pausa de ${Number(S.config.intervalo_doses_seg || 25)} segundos entre garrafões. Mantenha esta página aberta e conectada.`, 'Iniciar')) return;
+    manualMultiAtivo = true; manualMultiParar = false;
+    const btn = $mg('mg-manual-liberar'), stop = $mg('mg-manual-parar');
+    if (btn) btn.disabled = true; if (stop) stop.hidden = false;
+    const feitos = [];
+    const inicio = agoraSec();
+    const operador = auth.currentUser?.email || 'Operador não identificado';
+    const txRef = db.ref('/transacoes').push();
+    const txId = 'manual_multi_' + txRef.key;
+    const registroBase = { id:txId, origem:'manual_dash', tipo:'manual_multigarrafao', status:'em_andamento', garrafoes:qtd, valor_unitario:PRECO_MANUAL_GARRAFAO, valor:0, operador, inicio_em:inicio, processado_em:inicio, data_pagamento_utc:inicio, doses:{}, detalhes:'Liberação manual multi-garrafão' };
+    try {
+      await txRef.set(registroBase);
+      for (let i=1; i<=qtd; i++) {
+        if (manualMultiParar) break;
+        const doseInicio = agoraSec();
+        fb($mg('mg-manual-fb'), 'ok', `Liberando garrafão ${i} de ${qtd}…`);
+        if ($mg('mg-manual-feitos')) $mg('mg-manual-feitos').textContent = String(feitos.length);
+        if ($mg('mg-manual-restantes')) $mg('mg-manual-restantes').textContent = String(qtd - feitos.length);
+        await txRef.child(`doses/${i}`).set({ numero:i, inicio_em:doseInicio, status:'acionando' });
+        await db.ref('/comandos').update({ ligar_bomba:true, ligar_bomba_por:operador });
+        await aguardarEstadoBomba(true, 20000);
+        const inicioReal = agoraSec();
+        await txRef.child(`doses/${i}`).update({ inicio_bomba_em:inicioReal, status:'bomba_ligada' });
+        await aguardarEstadoBomba(false, Math.max(60000, (tempoBomba()+35)*1000));
+        const fimReal = agoraSec();
+        const dose = { numero:i, inicio_em:doseInicio, inicio_bomba_em:inicioReal, fim_em:fimReal, duracao_segundos:Math.max(0,fimReal-inicioReal), valor:PRECO_MANUAL_GARRAFAO, status:'concluido' };
+        feitos.push(dose);
+        await txRef.child(`doses/${i}`).set(dose);
+        const parcial = feitos.length * PRECO_MANUAL_GARRAFAO;
+        await txRef.update({ doses_concluidas:feitos.length, valor:parcial, status:'em_andamento' });
+        if ($mg('mg-manual-feitos')) $mg('mg-manual-feitos').textContent = String(feitos.length);
+        if ($mg('mg-manual-restantes')) $mg('mg-manual-restantes').textContent = String(qtd-feitos.length);
+        if ($mg('mg-manual-total')) $mg('mg-manual-total').textContent = fmtManual(parcial);
+        if (i < qtd && !manualMultiParar) {
+          const pausa = Math.max(5, Math.min(300, Number(S.config.intervalo_doses_seg)||25));
+          fb($mg('mg-manual-fb'), '', `Garrafão ${i} concluído. Aguardando ${pausa}s para o próximo…`);
+          await new Promise(resolve => setTimeout(resolve, pausa*1000));
+        }
+      }
+      const fim = agoraSec(), total = feitos.length * PRECO_MANUAL_GARRAFAO;
+      const completo = feitos.length === qtd;
+      await txRef.update({ status: completo ? 'liberado' : (feitos.length ? 'parcial' : 'cancelado'), valor:total, doses_concluidas:feitos.length, fim_em:fim, duracao_total_segundos:fim-inicio, interrompido:!completo, processado_em:fim, data_pagamento_utc:fim });
+      fb($mg('mg-manual-fb'), completo ? 'ok' : 'error', `${feitos.length}/${qtd} garrafões concluídos. Lançamento financeiro: ${fmtManual(total)}.`);
+      toast(`Liberação manual registrada: ${fmtManual(total)}.`, completo ? 'success' : '');
+    } catch (err) {
+      const fim = agoraSec(), total = feitos.length * PRECO_MANUAL_GARRAFAO;
+      try { await txRef.update({ status:feitos.length ? 'parcial' : 'falhou', valor:total, doses_concluidas:feitos.length, fim_em:fim, duracao_total_segundos:fim-inicio, erro:String(err?.message || err), processado_em:fim, data_pagamento_utc:fim }); } catch(e) { console.error('Falha ao atualizar registro manual',e); }
+      fb($mg('mg-manual-fb'), 'error', `Sequência interrompida. ${feitos.length} garrafão(ões) concluído(s); valor registrado: ${fmtManual(total)}. ${err.message || ''}`);
+      toast('A sequência foi interrompida. Confira o histórico e o estado da bomba.', 'error');
+    } finally {
+      manualMultiAtivo = false; manualMultiParar = false;
+      if (btn) btn.disabled = false; if (stop) stop.hidden = true;
+      juntarTx();
+    }
+  }
+
   function bindMG() {
     $mg('mg-salvar')?.addEventListener('click', salvarMG);
     $mg('mg-cancelar')?.addEventListener('click', cancelarMG);
+    $mg('mg-manual-qtd')?.addEventListener('input', atualizarValorManual);
+    $mg('mg-manual-liberar')?.addEventListener('click', liberarManualMulti);
+    $mg('mg-manual-parar')?.addEventListener('click', () => { manualMultiParar = true; fb($mg('mg-manual-fb'), 'error', 'Interrupção solicitada. Aguardando a etapa atual terminar com segurança…'); });
+    atualizarValorManual();
     $mg('mg-ativo')?.addEventListener('change', () => { mgSyncTimer = setTimeout(() => mgSyncTimer = null, 800); });
 
     const bindRange = (numId, rngId) => {
